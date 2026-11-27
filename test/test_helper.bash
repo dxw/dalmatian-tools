@@ -423,6 +423,16 @@ run_command() {
     ' bash "$app_root" "$DALMATIAN_ROOT" "$script" "$@"
 }
 
+# run_command with stdin, stdout and stderr on a pseudo-terminal, for commands
+# that act differently when writing to a terminal. Sets $status only: the
+# terminal's output is discarded, so assert on the files the command writes.
+run_command_in_terminal() {
+  run python3 -c '
+import os, pty, sys
+sys.exit(os.waitstatus_to_exitcode(pty.spawn(sys.argv[1:], lambda fd: (os.read(fd, 65536)))))
+' bash -c "$(declare -f run_command); run_command \"\$@\"" bash "$@" < /dev/null
+}
+
 # Make a command's re-entrant "$APP_ROOT/bin/dalmatian" calls hit a stub.
 #
 # Distinct from stub_dalmatian, which repoints APP_ROOT for a *function* under
