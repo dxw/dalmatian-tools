@@ -1,0 +1,68 @@
+{
+  "PaginationToken": "",
+  "ResourceTagMappingList": [
+    {
+      "ResourceARN": "arn:aws:ecs:eu-west-2:123456789012:cluster/example-project-example-infra-staging-infrastructure",
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        }
+      ]
+    },
+    {
+      "ResourceARN": "arn:aws:ecs:eu-west-2:123456789012:service/example-project-example-infra-staging-infrastructure/worker",
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        }
+      ]
+    },
+    {
+      "ResourceARN": "arn:aws:ecs:eu-west-2:123456789012:task-definition/example-project-example-infra-staging-worker:7",
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        }
+      ]
+    }
+  ]
+}

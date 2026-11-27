@@ -1,0 +1,26 @@
+{
+  "clusters": [
+    {
+      "clusterArn": "arn:aws:ecs:eu-west-2:123456789012:cluster/example-project-example-infra-staging-infrastructure",
+      "clusterName": "example-project-example-infra-staging-infrastructure",
+      "status": "ACTIVE",
+      "registeredContainerInstancesCount": 2,
+      "runningTasksCount": 3,
+      "pendingTasksCount": 0,
+      "activeServicesCount": 2,
+      "statistics": [],
+      "tags": [],
+      "settings": [
+        {
+          "name": "containerInsights",
+          "value": "enabled"
+        }
+      ],
+      "capacityProviders": [
+        "example-project-example-infra-staging-infrastructure-ecs-cluster"
+      ],
+      "defaultCapacityProviderStrategy": []
+    }
+  ],
+  "failures": []
+}

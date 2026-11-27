@@ -1,0 +1,33 @@
+{
+  "LoadBalancers": [
+    {
+      "LoadBalancerArn": "arn:aws:elasticloadbalancing:eu-west-2:123456789012:loadbalancer/app/ccb69c87-07d471/50dc6c495c0c9188",
+      "DNSName": "ccb69c87-07d471-123456789.eu-west-2.elb.amazonaws.com",
+      "CanonicalHostedZoneId": "ZHURV8PSTC4K8",
+      "CreatedTime": "2026-01-01T00:00:00.000000+00:00",
+      "LoadBalancerName": "ccb69c87-07d471",
+      "Scheme": "internet-facing",
+      "VpcId": "vpc-0abc123def4567890",
+      "State": {
+        "Code": "active"
+      },
+      "Type": "application",
+      "AvailabilityZones": [
+        {
+          "ZoneName": "eu-west-2a",
+          "SubnetId": "subnet-0aaa1111bbbb2222c",
+          "LoadBalancerAddresses": []
+        },
+        {
+          "ZoneName": "eu-west-2b",
+          "SubnetId": "subnet-0ddd3333eeee4444f",
+          "LoadBalancerAddresses": []
+        }
+      ],
+      "SecurityGroups": [
+        "sg-0a1b2c3d4e5f60718"
+      ],
+      "IpAddressType": "dualstack"
+    }
+  ]
+}

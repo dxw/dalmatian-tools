@@ -1,0 +1,288 @@
+{
+  "SecurityGroups": [
+    {
+      "Description": "Infrastructure ECS cluster container instances",
+      "GroupName": "example-project-example-infra-staging-infrastructure-ecs-cluster-container-instances",
+      "IpPermissions": [
+        {
+          "FromPort": 32768,
+          "IpProtocol": "tcp",
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": [],
+          "ToPort": 65535,
+          "UserIdGroupPairs": [
+            {
+              "Description": "From ALB",
+              "GroupId": "sg-0a1b2c3d4e5f60718",
+              "UserId": "123456789012"
+            }
+          ]
+        }
+      ],
+      "OwnerId": "123456789012",
+      "GroupId": "sg-0fedcba9876543210",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        }
+      ],
+      "VpcId": "vpc-0abc123def4567890",
+      "SecurityGroupArn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-0fedcba9876543210"
+    },
+    {
+      "Description": "Infrastructure RDS main",
+      "GroupName": "example-project-example-infra-staging-infrastructure-rds-main",
+      "IpPermissions": [
+        {
+          "FromPort": 5432,
+          "IpProtocol": "tcp",
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": [],
+          "ToPort": 5432,
+          "UserIdGroupPairs": [
+            {
+              "Description": "From ECS container instances",
+              "GroupId": "sg-0fedcba9876543210",
+              "UserId": "123456789012"
+            }
+          ]
+        }
+      ],
+      "OwnerId": "123456789012",
+      "GroupId": "sg-0abcdef1234567890",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        }
+      ],
+      "VpcId": "vpc-0abc123def4567890",
+      "SecurityGroupArn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-0abcdef1234567890"
+    },
+    {
+      "Description": "Infrastructure ElastiCache main",
+      "GroupName": "example-project-example-infra-staging-infrastructure-elasticache-main",
+      "IpPermissions": [
+        {
+          "FromPort": 6379,
+          "IpProtocol": "tcp",
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": [],
+          "ToPort": 6379,
+          "UserIdGroupPairs": [
+            {
+              "Description": "From ECS container instances",
+              "GroupId": "sg-0fedcba9876543210",
+              "UserId": "123456789012"
+            }
+          ]
+        }
+      ],
+      "OwnerId": "123456789012",
+      "GroupId": "sg-0123456789abcdef1",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        }
+      ],
+      "VpcId": "vpc-0abc123def4567890",
+      "SecurityGroupArn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-0123456789abcdef1"
+    },
+    {
+      "Description": "Infrastructure ECS cluster EFS",
+      "GroupName": "example-project-example-infra-staging-infrastructure-ecs-cluster-efs",
+      "IpPermissions": [
+        {
+          "FromPort": 2049,
+          "IpProtocol": "tcp",
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": [],
+          "ToPort": 2049,
+          "UserIdGroupPairs": [
+            {
+              "Description": "NFS from ECS container instances",
+              "GroupId": "sg-0fedcba9876543210",
+              "UserId": "123456789012"
+            }
+          ]
+        }
+      ],
+      "OwnerId": "123456789012",
+      "GroupId": "sg-0e0f5e0f5e0f5e0f5",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        }
+      ],
+      "VpcId": "vpc-0abc123def4567890",
+      "SecurityGroupArn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-0e0f5e0f5e0f5e0f5"
+    },
+    {
+      "Description": "Infrastructure ECS cluster service ALB",
+      "GroupName": "example-project-example-infra-staging-infrastructure-ecs-cluster-service-alb",
+      "IpPermissions": [
+        {
+          "FromPort": 443,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0",
+              "Description": "HTTPS"
+            }
+          ],
+          "Ipv6Ranges": [
+            {
+              "CidrIpv6": "::/0",
+              "Description": "HTTPS"
+            }
+          ],
+          "PrefixListIds": [],
+          "ToPort": 443,
+          "UserIdGroupPairs": []
+        }
+      ],
+      "OwnerId": "123456789012",
+      "GroupId": "sg-0a1b2c3d4e5f60718",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        }
+      ],
+      "VpcId": "vpc-0abc123def4567890",
+      "SecurityGroupArn": "arn:aws:ec2:eu-west-2:123456789012:security-group/sg-0a1b2c3d4e5f60718"
+    }
+  ]
+}

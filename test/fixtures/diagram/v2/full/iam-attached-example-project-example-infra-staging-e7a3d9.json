@@ -1,0 +1,12 @@
+{
+  "AttachedPolicies": [
+    {
+      "PolicyName": "example-project-example-infra-staging-2a60c7",
+      "PolicyArn": "arn:aws:iam::123456789012:policy/example-project-example-infra-staging-2a60c7"
+    },
+    {
+      "PolicyName": "example-project-example-infra-staging-b59da6",
+      "PolicyArn": "arn:aws:iam::123456789012:policy/example-project-example-infra-staging-b59da6"
+    }
+  ]
+}

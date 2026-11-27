@@ -1,0 +1,12 @@
+{
+  "Rules": [
+    {
+      "Name": "example-project-example-infra-staging-worker-nightly",
+      "Arn": "arn:aws:events:eu-west-2:123456789012:rule/example-project-example-infra-staging-worker-nightly",
+      "State": "ENABLED",
+      "Description": "",
+      "ScheduleExpression": "cron(0 2 * * ? *)",
+      "EventBusName": "default"
+    }
+  ]
+}

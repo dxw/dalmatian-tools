@@ -1,0 +1,196 @@
+{
+  "Subnets": [
+    {
+      "AvailabilityZoneId": "euw2-az2",
+      "MapCustomerOwnedIpOnLaunch": false,
+      "OwnerId": "123456789012",
+      "AssignIpv6AddressOnCreation": false,
+      "Ipv6CidrBlockAssociationSet": [],
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        },
+        {
+          "Key": "Name",
+          "Value": "example-project-example-infra-staging-infrastructure-public-a"
+        }
+      ],
+      "SubnetArn": "arn:aws:ec2:eu-west-2:123456789012:subnet/subnet-0aaa1111bbbb2222c",
+      "EnableDns64": false,
+      "Ipv6Native": false,
+      "PrivateDnsNameOptionsOnLaunch": {
+        "HostnameType": "ip-name",
+        "EnableResourceNameDnsARecord": false,
+        "EnableResourceNameDnsAAAARecord": false
+      },
+      "BlockPublicAccessStates": {
+        "InternetGatewayBlockMode": "off"
+      },
+      "SubnetId": "subnet-0aaa1111bbbb2222c",
+      "State": "available",
+      "VpcId": "vpc-0abc123def4567890",
+      "CidrBlock": "10.0.0.0/24",
+      "AvailableIpAddressCount": 250,
+      "AvailabilityZone": "eu-west-2a",
+      "DefaultForAz": false,
+      "MapPublicIpOnLaunch": true
+    },
+    {
+      "AvailabilityZoneId": "euw2-az3",
+      "MapCustomerOwnedIpOnLaunch": false,
+      "OwnerId": "123456789012",
+      "AssignIpv6AddressOnCreation": false,
+      "Ipv6CidrBlockAssociationSet": [],
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        },
+        {
+          "Key": "Name",
+          "Value": "example-project-example-infra-staging-infrastructure-public-b"
+        }
+      ],
+      "SubnetArn": "arn:aws:ec2:eu-west-2:123456789012:subnet/subnet-0ddd3333eeee4444f",
+      "EnableDns64": false,
+      "Ipv6Native": false,
+      "PrivateDnsNameOptionsOnLaunch": {
+        "HostnameType": "ip-name",
+        "EnableResourceNameDnsARecord": false,
+        "EnableResourceNameDnsAAAARecord": false
+      },
+      "BlockPublicAccessStates": {
+        "InternetGatewayBlockMode": "off"
+      },
+      "SubnetId": "subnet-0ddd3333eeee4444f",
+      "State": "available",
+      "VpcId": "vpc-0abc123def4567890",
+      "CidrBlock": "10.0.1.0/24",
+      "AvailableIpAddressCount": 250,
+      "AvailabilityZone": "eu-west-2b",
+      "DefaultForAz": false,
+      "MapPublicIpOnLaunch": true
+    },
+    {
+      "AvailabilityZoneId": "euw2-az2",
+      "MapCustomerOwnedIpOnLaunch": false,
+      "OwnerId": "123456789012",
+      "AssignIpv6AddressOnCreation": false,
+      "Ipv6CidrBlockAssociationSet": [],
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        },
+        {
+          "Key": "Name",
+          "Value": "example-project-example-infra-staging-infrastructure-private-a"
+        }
+      ],
+      "SubnetArn": "arn:aws:ec2:eu-west-2:123456789012:subnet/subnet-0555a666b777c888d",
+      "EnableDns64": false,
+      "Ipv6Native": false,
+      "PrivateDnsNameOptionsOnLaunch": {
+        "HostnameType": "ip-name",
+        "EnableResourceNameDnsARecord": false,
+        "EnableResourceNameDnsAAAARecord": false
+      },
+      "BlockPublicAccessStates": {
+        "InternetGatewayBlockMode": "off"
+      },
+      "SubnetId": "subnet-0555a666b777c888d",
+      "State": "available",
+      "VpcId": "vpc-0abc123def4567890",
+      "CidrBlock": "10.0.128.0/24",
+      "AvailableIpAddressCount": 250,
+      "AvailabilityZone": "eu-west-2a",
+      "DefaultForAz": false,
+      "MapPublicIpOnLaunch": false
+    },
+    {
+      "AvailabilityZoneId": "euw2-az3",
+      "MapCustomerOwnedIpOnLaunch": false,
+      "OwnerId": "123456789012",
+      "AssignIpv6AddressOnCreation": false,
+      "Ipv6CidrBlockAssociationSet": [],
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        },
+        {
+          "Key": "Name",
+          "Value": "example-project-example-infra-staging-infrastructure-private-b"
+        }
+      ],
+      "SubnetArn": "arn:aws:ec2:eu-west-2:123456789012:subnet/subnet-0999e000f111a222b",
+      "EnableDns64": false,
+      "Ipv6Native": false,
+      "PrivateDnsNameOptionsOnLaunch": {
+        "HostnameType": "ip-name",
+        "EnableResourceNameDnsARecord": false,
+        "EnableResourceNameDnsAAAARecord": false
+      },
+      "BlockPublicAccessStates": {
+        "InternetGatewayBlockMode": "off"
+      },
+      "SubnetId": "subnet-0999e000f111a222b",
+      "State": "available",
+      "VpcId": "vpc-0abc123def4567890",
+      "CidrBlock": "10.0.129.0/24",
+      "AvailableIpAddressCount": 250,
+      "AvailabilityZone": "eu-west-2b",
+      "DefaultForAz": false,
+      "MapPublicIpOnLaunch": false
+    }
+  ]
+}

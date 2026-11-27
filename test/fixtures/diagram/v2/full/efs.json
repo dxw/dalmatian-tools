@@ -1,0 +1,44 @@
+{
+  "FileSystems": [
+    {
+      "OwnerId": "123456789012",
+      "CreationToken": "terraform-20260101000000000000000002",
+      "FileSystemId": "fs-0123456789abcdef0",
+      "FileSystemArn": "arn:aws:elasticfilesystem:eu-west-2:123456789012:file-system/fs-0123456789abcdef0",
+      "CreationTime": "2026-01-01T00:00:00+00:00",
+      "LifeCycleState": "available",
+      "NumberOfMountTargets": 2,
+      "SizeInBytes": {
+        "Value": 6144,
+        "ValueInIA": 0,
+        "ValueInStandard": 6144,
+        "ValueInArchive": 0
+      },
+      "PerformanceMode": "generalPurpose",
+      "Encrypted": true,
+      "KmsKeyId": "arn:aws:kms:eu-west-2:123456789012:key/abcdabcd-1234-5678-9abc-def012345678",
+      "ThroughputMode": "bursting",
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        }
+      ],
+      "FileSystemProtection": {
+        "ReplicationOverwriteProtection": "ENABLED"
+      }
+    }
+  ]
+}

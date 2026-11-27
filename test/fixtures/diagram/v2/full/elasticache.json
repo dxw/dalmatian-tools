@@ -1,0 +1,60 @@
+{
+  "ReplicationGroups": [
+    {
+      "ReplicationGroupId": "id-ccb69c87-5ca8ba",
+      "Description": "ElastiCache replication group for example-project-example-infra-staging main",
+      "GlobalReplicationGroupInfo": {},
+      "Status": "available",
+      "PendingModifiedValues": {},
+      "MemberClusters": [
+        "id-ccb69c87-5ca8ba-001"
+      ],
+      "NodeGroups": [
+        {
+          "NodeGroupId": "0001",
+          "Status": "available",
+          "PrimaryEndpoint": {
+            "Address": "id-ccb69c87-5ca8ba.abc123.ng.0001.euw2.cache.amazonaws.com",
+            "Port": 6379
+          },
+          "ReaderEndpoint": {
+            "Address": "id-ccb69c87-5ca8ba-ro.abc123.ng.0001.euw2.cache.amazonaws.com",
+            "Port": 6379
+          },
+          "NodeGroupMembers": [
+            {
+              "CacheClusterId": "id-ccb69c87-5ca8ba-001",
+              "CacheNodeId": "0001",
+              "ReadEndpoint": {
+                "Address": "id-ccb69c87-5ca8ba-001.abc123.0001.euw2.cache.amazonaws.com",
+                "Port": 6379
+              },
+              "PreferredAvailabilityZone": "eu-west-2a",
+              "CurrentRole": "primary"
+            }
+          ]
+        }
+      ],
+      "SnapshottingClusterId": "id-ccb69c87-5ca8ba-001",
+      "AutomaticFailover": "disabled",
+      "MultiAZ": "disabled",
+      "SnapshotRetentionLimit": 0,
+      "SnapshotWindow": "22:00-23:59",
+      "ClusterEnabled": false,
+      "CacheNodeType": "cache.t4g.micro",
+      "AuthTokenEnabled": false,
+      "TransitEncryptionEnabled": false,
+      "AtRestEncryptionEnabled": true,
+      "ARN": "arn:aws:elasticache:eu-west-2:123456789012:replicationgroup:id-ccb69c87-5ca8ba",
+      "LogDeliveryConfigurations": [],
+      "ReplicationGroupCreateTime": "2026-01-01T00:00:00.000000+00:00",
+      "DataTiering": "disabled",
+      "AutoMinorVersionUpgrade": true,
+      "NetworkType": "ipv4",
+      "IpDiscovery": "ipv4",
+      "ClusterMode": "disabled",
+      "Engine": "redis"
+    }
+  ],
+  "ServerlessCaches": []
+}

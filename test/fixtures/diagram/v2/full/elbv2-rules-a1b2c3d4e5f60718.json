@@ -1,0 +1,57 @@
+{
+  "Rules": [
+    {
+      "RuleArn": "arn:aws:elasticloadbalancing:eu-west-2:123456789012:listener-rule/app/ccb69c87-07d471/50dc6c495c0c9188/a1b2c3d4e5f60718/1a2b3c4d5e6f7081",
+      "Priority": "1",
+      "Conditions": [
+        {
+          "Field": "host-header",
+          "Values": [
+            "web.example-infra.example.com"
+          ],
+          "HostHeaderConfig": {
+            "Values": [
+              "web.example-infra.example.com"
+            ]
+          }
+        }
+      ],
+      "Actions": [
+        {
+          "Type": "forward",
+          "TargetGroupArn": "arn:aws:elasticloadbalancing:eu-west-2:123456789012:targetgroup/ccb69c87-web/0123456789abcdef",
+          "Order": 1,
+          "ForwardConfig": {
+            "TargetGroups": [
+              {
+                "TargetGroupArn": "arn:aws:elasticloadbalancing:eu-west-2:123456789012:targetgroup/ccb69c87-web/0123456789abcdef",
+                "Weight": 1
+              }
+            ],
+            "TargetGroupStickinessConfig": {
+              "Enabled": false
+            }
+          }
+        }
+      ],
+      "IsDefault": false
+    },
+    {
+      "RuleArn": "arn:aws:elasticloadbalancing:eu-west-2:123456789012:listener-rule/app/ccb69c87-07d471/50dc6c495c0c9188/a1b2c3d4e5f60718/9f8e7d6c5b4a3921",
+      "Priority": "default",
+      "Conditions": [],
+      "Actions": [
+        {
+          "Type": "fixed-response",
+          "Order": 1,
+          "FixedResponseConfig": {
+            "MessageBody": "",
+            "StatusCode": "403",
+            "ContentType": "text/plain"
+          }
+        }
+      ],
+      "IsDefault": true
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "AutoScalingGroups": [
+    {
+      "AutoScalingGroupName": "example-project-example-infra-staging-infrastructure-ecs-cluster",
+      "AutoScalingGroupARN": "arn:aws:autoscaling:eu-west-2:123456789012:autoScalingGroup:0a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9:autoScalingGroupName/example-project-example-infra-staging-infrastructure-ecs-cluster",
+      "LaunchTemplate": {
+        "LaunchTemplateId": "lt-0123456789abcdef0",
+        "LaunchTemplateName": "example-project-example-infra-staging-infrastructure-ecs-cluster",
+        "Version": "$Latest"
+      },
+      "MinSize": 1,
+      "MaxSize": 4,
+      "DesiredCapacity": 2,
+      "DefaultCooldown": 300,
+      "AvailabilityZones": [
+        "eu-west-2a",
+        "eu-west-2b"
+      ],
+      "LoadBalancerNames": [],
+      "TargetGroupARNs": [],
+      "HealthCheckType": "EC2",
+      "HealthCheckGracePeriod": 300,
+      "Instances": [
+        {
+          "InstanceId": "i-0123456789abcdef0",
+          "InstanceType": "t3.medium",
+          "AvailabilityZone": "eu-west-2a",
+          "LifecycleState": "InService",
+          "HealthStatus": "Healthy",
+          "LaunchTemplate": {
+            "LaunchTemplateId": "lt-0123456789abcdef0",
+            "LaunchTemplateName": "example-project-example-infra-staging-infrastructure-ecs-cluster",
+            "Version": "3"
+          },
+          "ProtectedFromScaleIn": true
+        },
+        {
+          "InstanceId": "i-0aaaabbbbccccdddd",
+          "InstanceType": "t3.medium",
+          "AvailabilityZone": "eu-west-2b",
+          "LifecycleState": "InService",
+          "HealthStatus": "Healthy",
+          "LaunchTemplate": {
+            "LaunchTemplateId": "lt-0123456789abcdef0",
+            "LaunchTemplateName": "example-project-example-infra-staging-infrastructure-ecs-cluster",
+            "Version": "3"
+          },
+          "ProtectedFromScaleIn": true
+        }
+      ],
+      "CreatedTime": "2026-01-01T00:00:00.000000+00:00",
+      "SuspendedProcesses": [],
+      "VPCZoneIdentifier": "subnet-0555a666b777c888d,subnet-0999e000f111a222b",
+      "EnabledMetrics": [],
+      "Tags": [
+        {
+          "ResourceId": "example-project-example-infra-staging-infrastructure-ecs-cluster",
+          "ResourceType": "auto-scaling-group",
+          "Key": "Infrastructure",
+          "Value": "example-infra",
+          "PropagateAtLaunch": true
+        }
+      ],
+      "TerminationPolicies": [
+        "Default"
+      ],
+      "NewInstancesProtectedFromScaleIn": true,
+      "ServiceLinkedRoleARN": "arn:aws:iam::123456789012:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling",
+      "CapacityRebalance": false,
+      "TrafficSources": []
+    }
+  ]
+}
