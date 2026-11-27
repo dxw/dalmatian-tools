@@ -1,0 +1,51 @@
+{
+  "pipeline": {
+    "name": "example-infra-web-staging-build-and-deploy",
+    "roleArn": "arn:aws:iam::123456789012:role/example-infra-web-staging-codepipeline",
+    "artifactStore": {
+      "type": "S3",
+      "location": "example-infra-web-staging-artifacts"
+    },
+    "stages": [
+      {
+        "name": "Source",
+        "actions": [
+          {
+            "name": "Source",
+            "actionTypeId": {
+              "category": "Source",
+              "owner": "AWS",
+              "provider": "CodeStarSourceConnection",
+              "version": "1"
+            },
+            "configuration": {
+              "ConnectionArn": "arn:aws:codestar-connections:eu-west-2:123456789012:connection/0a1b2c3d-4e5f-6789-abcd-ef0123456789",
+              "FullRepositoryId": "example-org/example-app",
+              "BranchName": "main"
+            },
+            "outputArtifacts": [
+              {
+                "name": "source"
+              }
+            ],
+            "inputArtifacts": []
+          }
+        ]
+      },
+      {
+        "name": "Build",
+        "actions": []
+      },
+      {
+        "name": "Deploy",
+        "actions": []
+      }
+    ],
+    "version": 3
+  },
+  "metadata": {
+    "pipelineArn": "arn:aws:codepipeline:eu-west-2:123456789012:example-infra-web-staging-build-and-deploy",
+    "created": "2026-01-01T00:00:00+00:00",
+    "updated": "2026-01-01T00:00:00+00:00"
+  }
+}

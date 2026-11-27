@@ -1,0 +1,11 @@
+{
+  "WebACLs": [
+    {
+      "Name": "example-infra-main-waf-staging-main-acl",
+      "Id": "a1b2c3d4-1111-2222-3333-444455556666",
+      "Description": "example-infra-main-waf-staging main ACL",
+      "LockToken": "00000000-0000-0000-0000-000000000000",
+      "ARN": "arn:aws:wafv2:eu-west-2:123456789012:regional/webacl/example-infra-main-waf-staging-main-acl/a1b2c3d4-1111-2222-3333-444455556666"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "SecurityGroups": [
+    {
+      "GroupId": "sg-0abcdef1234567890",
+      "GroupName": "example-infra-ecs-staging-rds-sg",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 5432,
+          "ToPort": 5432,
+          "UserIdGroupPairs": [
+            {
+              "GroupId": "sg-0c1c1c1c1c1c1c1c1"
+            },
+            {
+              "GroupId": "sg-0c2c2c2c2c2c2c2c2"
+            }
+          ],
+          "IpRanges": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-0aaaaaaaaaaaaaaa1",
+      "GroupName": "example-infra-ecs-staging-aurora-sg",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 5432,
+          "ToPort": 5432,
+          "UserIdGroupPairs": [
+            {
+              "GroupId": "sg-0c2c2c2c2c2c2c2c2"
+            }
+          ],
+          "IpRanges": []
+        }
+      ]
+    }
+  ]
+}

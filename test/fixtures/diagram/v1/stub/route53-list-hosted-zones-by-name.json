@@ -1,0 +1,23 @@
+{
+  "HostedZones": [
+    {
+      "Id": "/hostedzone/Z0123456789ABCDEFGHIJ",
+      "Name": "staging.example-infra.dalmatian.example.com.",
+      "Config": {
+        "PrivateZone": false
+      },
+      "ResourceRecordSetCount": 12
+    },
+    {
+      "Id": "/hostedzone/Z9999999999DECOYZONE",
+      "Name": "staging.example-infra2.dalmatian.example.com.",
+      "Config": {
+        "PrivateZone": false
+      },
+      "ResourceRecordSetCount": 3
+    }
+  ],
+  "DNSName": "staging.example-infra.dalmatian.example.com",
+  "IsTruncated": true,
+  "MaxItems": "1"
+}

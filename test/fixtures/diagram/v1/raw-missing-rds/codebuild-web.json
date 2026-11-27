@@ -1,0 +1,9 @@
+{
+  "projects": [
+    {
+      "name": "example-infra-web-staging-codebuild",
+      "arn": "arn:aws:codebuild:eu-west-2:123456789012:project/example-infra-web-staging-codebuild"
+    }
+  ],
+  "projectsNotFound": []
+}

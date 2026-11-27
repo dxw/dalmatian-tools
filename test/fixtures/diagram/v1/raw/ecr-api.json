@@ -1,0 +1,10 @@
+{
+  "repositories": [
+    {
+      "repositoryName": "example-infra-api-staging",
+      "repositoryArn": "arn:aws:ecr:eu-west-2:123456789012:repository/example-infra-api-staging",
+      "repositoryUri": "123456789012.dkr.ecr.eu-west-2.amazonaws.com/example-infra-api-staging",
+      "registryId": "123456789012"
+    }
+  ]
+}

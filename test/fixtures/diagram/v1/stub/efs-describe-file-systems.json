@@ -1,0 +1,46 @@
+{
+  "FileSystems": [
+    {
+      "OwnerId": "123456789012",
+      "CreationToken": "terraform-20260101000000000000000001",
+      "FileSystemId": "fs-0123456789abcdef0",
+      "FileSystemArn": "arn:aws:elasticfilesystem:eu-west-2:123456789012:file-system/fs-0123456789abcdef0",
+      "Name": "example-infra-staging-shared-storage-efs",
+      "LifeCycleState": "available",
+      "NumberOfMountTargets": 3,
+      "PerformanceMode": "generalPurpose",
+      "Encrypted": true,
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "example-infra-staging-shared-storage-efs"
+        },
+        {
+          "Key": "Namespace",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Stage",
+          "Value": "staging"
+        }
+      ]
+    },
+    {
+      "OwnerId": "123456789012",
+      "CreationToken": "terraform-20260101000000000000000001",
+      "FileSystemId": "fs-0fedcba9876543210",
+      "FileSystemArn": "arn:aws:elasticfilesystem:eu-west-2:123456789012:file-system/fs-0fedcba9876543210",
+      "Name": "decoy-infra-staging-shared-storage-efs",
+      "LifeCycleState": "available",
+      "NumberOfMountTargets": 3,
+      "PerformanceMode": "generalPurpose",
+      "Encrypted": true,
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "decoy-infra-staging-shared-storage-efs"
+        }
+      ]
+    }
+  ]
+}

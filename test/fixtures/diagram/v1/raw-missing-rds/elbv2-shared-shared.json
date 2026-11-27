@@ -1,0 +1,16 @@
+{
+  "LoadBalancers": [
+    {
+      "LoadBalancerArn": "arn:aws:elasticloadbalancing:eu-west-2:123456789012:loadbalancer/app/example-infra-staging-shared/50dc6c495c0c9188",
+      "DNSName": "example-infra-staging-shared-1234567890.eu-west-2.elb.amazonaws.com",
+      "CanonicalHostedZoneId": "ZHURV8PSTC4K8",
+      "LoadBalancerName": "example-infra-staging-shared",
+      "Scheme": "internet-facing",
+      "VpcId": "vpc-0abc123def4567890",
+      "State": {"Code": "active"},
+      "Type": "application",
+      "SecurityGroups": ["sg-0a1b2c3d4e5f60718"],
+      "IpAddressType": "ipv4"
+    }
+  ]
+}

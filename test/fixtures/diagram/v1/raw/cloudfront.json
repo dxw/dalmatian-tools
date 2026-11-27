@@ -1,0 +1,21 @@
+{
+  "Items": [
+    {
+      "Id": "E1A2B3C4D5E6F7",
+      "ARN": "arn:aws:cloudfront::123456789012:distribution/E1A2B3C4D5E6F7",
+      "Status": "Deployed",
+      "DomainName": "d1234abcd5678.cloudfront.net",
+      "Aliases": {"Quantity": 2, "Items": ["www.example.com", "web.staging.example-infra.example.com"]},
+      "Origins": {
+        "Quantity": 1,
+        "Items": [
+          {"Id": "example-infra-web-staging-default-origin", "DomainName": "alb.web.staging.example-infra.example.com"}
+        ]
+      },
+      "DefaultCacheBehavior": {"TargetOriginId": "example-infra-web-staging-default-origin"},
+      "Comment": "web-staging",
+      "Enabled": true,
+      "WebACLId": "arn:aws:wafv2:us-east-1:123456789012:global/webacl/example-infra-staging-cf-web-acl/0a1b2c3d-1111-2222-3333-444455556666"
+    }
+  ]
+}

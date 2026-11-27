@@ -1,0 +1,38 @@
+{
+  "services": [
+    {
+      "serviceArn": "arn:aws:ecs:eu-west-2:123456789012:service/example-infra-staging/api",
+      "serviceName": "api",
+      "clusterArn": "arn:aws:ecs:eu-west-2:123456789012:cluster/example-infra-staging",
+      "status": "ACTIVE",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "launchType": "EC2",
+      "taskDefinition": "arn:aws:ecs:eu-west-2:123456789012:task-definition/example-infra-staging-api:12",
+      "schedulingStrategy": "REPLICA"
+    },
+    {
+      "serviceArn": "arn:aws:ecs:eu-west-2:123456789012:service/example-infra-staging/web",
+      "serviceName": "web",
+      "clusterArn": "arn:aws:ecs:eu-west-2:123456789012:cluster/example-infra-staging",
+      "status": "ACTIVE",
+      "desiredCount": 2,
+      "runningCount": 2,
+      "launchType": "EC2",
+      "taskDefinition": "arn:aws:ecs:eu-west-2:123456789012:task-definition/example-infra-staging-web:12",
+      "schedulingStrategy": "REPLICA"
+    },
+    {
+      "serviceArn": "arn:aws:ecs:eu-west-2:123456789012:service/example-infra-staging/web-sidekiq-worker",
+      "serviceName": "web-sidekiq-worker",
+      "clusterArn": "arn:aws:ecs:eu-west-2:123456789012:cluster/example-infra-staging",
+      "status": "ACTIVE",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "launchType": "EC2",
+      "taskDefinition": "arn:aws:ecs:eu-west-2:123456789012:task-definition/example-infra-staging-web-sidekiq-worker:12",
+      "schedulingStrategy": "REPLICA"
+    }
+  ],
+  "failures": []
+}

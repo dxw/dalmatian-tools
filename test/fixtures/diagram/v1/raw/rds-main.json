@@ -1,0 +1,14 @@
+{
+  "DBInstances": [
+    {
+      "DBInstanceIdentifier": "exampleinframainstaging",
+      "DBInstanceClass": "db.t4g.medium",
+      "Engine": "postgres",
+      "EngineVersion": "16.4",
+      "DBInstanceStatus": "available",
+      "Endpoint": {"Address": "exampleinframainstaging.abcdefghijkl.eu-west-2.rds.amazonaws.com", "Port": 5432},
+      "VpcSecurityGroups": [{"VpcSecurityGroupId": "sg-0abcdef1234567890", "Status": "active"}],
+      "DBInstanceArn": "arn:aws:rds:eu-west-2:123456789012:db:exampleinframainstaging"
+    }
+  ]
+}

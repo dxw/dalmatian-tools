@@ -1,0 +1,13 @@
+{
+  "ReplicationGroups": [
+    {
+      "ReplicationGroupId": "id-5672d-d9390-b0359",
+      "Description": "ElastiCache replication group for example-infra-staging-cache",
+      "Status": "available",
+      "CacheNodeType": "cache.t4g.micro",
+      "Engine": "redis",
+      "NodeGroups": [{"NodeGroupId": "0001", "PrimaryEndpoint": {"Address": "id-5672d-d9390-b0359.abcdef.ng.0001.euw2.cache.amazonaws.com", "Port": 6379}}],
+      "ARN": "arn:aws:elasticache:eu-west-2:123456789012:replicationgroup:id-5672d-d9390-b0359"
+    }
+  ]
+}
