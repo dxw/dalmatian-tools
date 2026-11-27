@@ -56,6 +56,7 @@ Every command in the reference is classified using one of four safety levels, sc
 | Deploy an infrastructure | `dalmatian deploy infrastructure` ([details](./usage/deploy.md#dalmatian-deploy-infrastructure)) |
 | Deploy a service or check logs | `dalmatian service deploy` / `logs` ([details](./usage/service.md)) |
 | Open a database shell or download a backup | `dalmatian rds shell` / `download-sql-backup` ([details](./usage/rds.md)) |
+| Draw an environment for a client or engineer | `dalmatian diagram infrastructure` ([details](./usage/diagram.md)) |
 | Clear CloudFront cache or fetch CDN logs | `dalmatian cloudfront clear-cache` / `logs` ([details](./usage/cloudfront.md)) |
 
 ---
@@ -74,6 +75,9 @@ Every command in the reference is classified using one of four safety levels, sc
 - **[`dalmatian service`](./usage/service.md)** — `list-services`, `deploy`, `logs`, `container-access`, `get-environment-variables`, `set-environment-variables`, `run-scheduled-task`
 - **[`dalmatian ec2`](./usage/ec2.md)** — `shell`, `access`, `port-forward`
 - **[`dalmatian ecs`](./usage/ecs.md)** — `ec2-access`, `list-deployments`
+
+### Diagrams
+- **[`dalmatian diagram`](./usage/diagram.md)** — `infrastructure`
 
 ### Databases
 - **[`dalmatian rds`](./usage/rds.md)** — `shell`, `run-command`, `get-root-password`, `create-database`, `remove-database`, `create-user`, `update-user`, `remove-user`, `count-sql-backups`, `download-sql-backup`
