@@ -1,0 +1,230 @@
+#!/usr/bin/env bash
+
+# exit on failures
+set -e
+set -o pipefail
+
+usage() {
+  echo "Usage: $(basename "$0") [OPTIONS]" 1>&2
+  echo "Creates a Cognito user with a verified email, a temporary password and no invitation email."
+  echo "The user must set their own password at first sign-in, unless -P is given."
+  echo "The password is prompted for (or read from stdin) unless -G is given."
+  echo "  -h                     - help"
+  echo "  -i <infrastructure>    - infrastructure name"
+  echo "  -e <environment>       - environment name (e.g. 'staging' or 'prod')"
+  echo "  -p <pool>              - pool name (as defined in infrastructure_cognito_user_pools)"
+  echo "  -u <email>             - email address of the new user (pools use email as the username)"
+  echo "  -g <group>             - add the user to this group; repeat for more than one (optional)"
+  echo "  -G                     - generate a password and print it once (optional)"
+  echo "  -P                     - make the password permanent instead of temporary (optional)"
+  exit 1
+}
+
+# if there are no arguments passed exit with usage
+if [ $# -lt 1 ]
+then
+  usage
+fi
+
+# Initialised so a same-named variable exported in the caller's environment
+# (EMAIL especially) can never stand in for a required flag.
+INFRASTRUCTURE=""
+ENVIRONMENT=""
+POOL=""
+EMAIL=""
+GROUPS_TO_ADD=()
+GENERATE_PASSWORD=0
+PERMANENT_PASSWORD=0
+while getopts "i:e:p:u:g:GPh" opt; do
+  case $opt in
+    i)
+      INFRASTRUCTURE=$OPTARG
+      ;;
+    e)
+      ENVIRONMENT=$OPTARG
+      ;;
+    p)
+      POOL=$OPTARG
+      ;;
+    u)
+      EMAIL=$OPTARG
+      ;;
+    g)
+      GROUPS_TO_ADD+=("$OPTARG")
+      ;;
+    G)
+      GENERATE_PASSWORD=1
+      ;;
+    P)
+      PERMANENT_PASSWORD=1
+      ;;
+    h)
+      usage
+      ;;
+    *)
+      usage
+      ;;
+  esac
+done
+
+if [[ -z "$INFRASTRUCTURE" || -z "$ENVIRONMENT" || -z "$POOL" || -z "$EMAIL" ]]
+then
+  usage
+fi
+
+# Three groups of eight from [A-Za-z0-9], hyphen-joined: 26 characters, ~142
+# bits, and the hyphen satisfies a pool that requires symbols. Regenerated until
+# it has an upper case letter, a lower case letter and a digit, which every
+# Dalmatian pool requires.
+generate_password() {
+  local raw password
+  while true
+  do
+    raw="$(head -c 256 /dev/urandom | LC_ALL=C tr -dc 'A-Za-z0-9')"
+    [ "${#raw}" -ge 24 ] || continue
+    password="${raw:0:8}-${raw:8:8}-${raw:16:8}"
+    if [[ "$password" =~ [A-Z] && "$password" =~ [a-z] && "$password" =~ [0-9] ]]
+    then
+      echo "$password"
+      return
+    fi
+  done
+}
+
+if [ "$GENERATE_PASSWORD" == 1 ]
+then
+  PASSWORD="$(generate_password)"
+elif [ -t 0 ]
+then
+  read -rsp "Password for $EMAIL: " PASSWORD
+  echo >&2
+  read -rsp "Confirm password: " PASSWORD_CONFIRM
+  echo >&2
+  if [ "$PASSWORD" != "$PASSWORD_CONFIRM" ]
+  then
+    err "Passwords do not match"
+    exit 1
+  fi
+  unset PASSWORD_CONFIRM
+else
+  IFS= read -r PASSWORD || true
+fi
+
+if [ -z "$PASSWORD" ]
+then
+  err "Password cannot be empty"
+  exit 1
+fi
+
+PROFILE="$(resolve_aws_profile -i "$INFRASTRUCTURE" -e "$ENVIRONMENT")"
+PROJECT_NAME="$(jq -r '((.terraform_project_name // "") | select(length > 0)) // .project_name' < "$CONFIG_SETUP_JSON_FILE")"
+RESOURCE_PREFIX="$PROJECT_NAME-$INFRASTRUCTURE-$ENVIRONMENT"
+
+POOL_ID="$(cognito_user_pool_id -p "$PROFILE" -n "$RESOURCE_PREFIX-$POOL")"
+
+# Check the groups before creating anything, so a typo cannot leave behind a
+# user who can sign in but has none of the access they were meant to get.
+if [ "${#GROUPS_TO_ADD[@]}" -gt 0 ]
+then
+  POOL_GROUPS_JSON="$(
+    "$APP_ROOT/bin/dalmatian" aws run-command \
+      -p "$PROFILE" \
+      cognito-idp list-groups \
+      --user-pool-id "$POOL_ID" \
+      --limit 60
+  )"
+  # Exact string equality in jq: a line-based match would accept a value with
+  # an embedded newline whenever each of its lines is a real group name.
+  for GROUP in "${GROUPS_TO_ADD[@]}"
+  do
+    if ! jq -e --arg group "$GROUP" 'any(.Groups[]; .GroupName == $group)' <<< "$POOL_GROUPS_JSON" > /dev/null
+    then
+      err "Group '$GROUP' not found in pool '$POOL'"
+      exit 1
+    fi
+  done
+fi
+
+# The password reaches the AWS CLI through a file only this user can read,
+# never through argv, where any local user could see it in the process list.
+# jq takes it from the environment for the same reason.
+umask 077
+WORK_DIR="$(mktemp -d)"
+trap 'rm -rf "$WORK_DIR"' EXIT
+
+# Cognito checks the temporary password against the pool's password policy on
+# create, so with -P a weak password fails here, before any user exists, rather
+# than at the permanent step with a user already left behind.
+DALMATIAN_COGNITO_PASSWORD="$PASSWORD" jq -n \
+  --arg pool_id "$POOL_ID" \
+  --arg email "$EMAIL" \
+  '{
+    UserPoolId: $pool_id,
+    Username: $email,
+    TemporaryPassword: env.DALMATIAN_COGNITO_PASSWORD,
+    MessageAction: "SUPPRESS",
+    UserAttributes: [
+      { Name: "email", Value: $email },
+      { Name: "email_verified", Value: "true" }
+    ]
+  }' > "$WORK_DIR/create-user.json"
+
+log_info -l "Creating $EMAIL in pool $POOL_ID ..." -q "$QUIET_MODE"
+
+"$APP_ROOT/bin/dalmatian" aws run-command \
+  -p "$PROFILE" \
+  cognito-idp admin-create-user \
+  --cli-input-json "file://$WORK_DIR/create-user.json" \
+  > /dev/null
+
+# Print a generated password as soon as the user exists, so a failure in a
+# later step cannot leave a user whose password nobody has seen.
+if [ "$GENERATE_PASSWORD" == 1 ]
+then
+  warning "The generated password is printed below and is not stored anywhere; pass it to the user securely and clear your terminal scrollback."
+  echo "$PASSWORD"
+fi
+
+if [ "$PERMANENT_PASSWORD" == 1 ]
+then
+  DALMATIAN_COGNITO_PASSWORD="$PASSWORD" jq -n \
+    --arg pool_id "$POOL_ID" \
+    --arg email "$EMAIL" \
+    '{
+      UserPoolId: $pool_id,
+      Username: $email,
+      Password: env.DALMATIAN_COGNITO_PASSWORD,
+      Permanent: true
+    }' > "$WORK_DIR/set-password.json"
+
+  if ! "$APP_ROOT/bin/dalmatian" aws run-command \
+    -p "$PROFILE" \
+    cognito-idp admin-set-user-password \
+    --cli-input-json "file://$WORK_DIR/set-password.json"
+  then
+    err "$EMAIL was created but its password could not be made permanent; it is in FORCE_CHANGE_PASSWORD with the password as a temporary one. Re-run admin-set-user-password with --permanent, or delete the user and run this again."
+    exit 1
+  fi
+fi
+
+for GROUP in "${GROUPS_TO_ADD[@]}"
+do
+  log_info -l "Adding $EMAIL to group $GROUP ..." -q "$QUIET_MODE"
+  if ! "$APP_ROOT/bin/dalmatian" aws run-command \
+    -p "$PROFILE" \
+    cognito-idp admin-add-user-to-group \
+    --user-pool-id "$POOL_ID" \
+    --username "$EMAIL" \
+    --group-name "$GROUP"
+  then
+    err "$EMAIL was created but could not be added to group '$GROUP'. Add it with admin-add-user-to-group (and any groups after it), or delete the user and run this again."
+    exit 1
+  fi
+done
+
+if [ "$PERMANENT_PASSWORD" == 1 ]
+then
+  log_info -l "Created $EMAIL with a permanent password" -q "$QUIET_MODE"
+else
+  log_info -l "Created $EMAIL with a temporary password; they must set their own at first sign-in, before the pool's temporary password validity runs out" -q "$QUIET_MODE"
+fi

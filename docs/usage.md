@@ -82,7 +82,7 @@ Every command in the reference is classified using one of four safety levels, sc
 - **[`dalmatian cloudfront`](./usage/cloudfront.md)** — `clear-cache`, `logs`
 - **[`dalmatian waf`](./usage/waf.md)** — `list-rate-limited-ips`
 - **[`dalmatian s3`](./usage/s3.md)** — `list-bucket-properties`, `empty-and-delete-bucket`
-- **[`dalmatian cognito`](./usage/cognito.md)** — `list-pools`, `show-client`, `export-users`, `import-users`
+- **[`dalmatian cognito`](./usage/cognito.md)** — `list-pools`, `show-client`, `add-user`, `export-users`, `import-users`
 - **[`dalmatian cloudtrail`](./usage/cloudtrail.md)** — `query`
 - **[`dalmatian utilities`](./usage/utilities.md)** — `run-command`
 
