@@ -1,0 +1,6 @@
+{
+  "Groups": [
+    { "GroupName": "admin-portal-access", "UserPoolId": "eu-west-2_AdmPool02" },
+    { "GroupName": "reporting", "UserPoolId": "eu-west-2_AdmPool02" }
+  ]
+}

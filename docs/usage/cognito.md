@@ -1,6 +1,6 @@
 # `dalmatian cognito`
 
-Commands for inspecting Cognito user pools and clients, and exporting/importing Cognito users.
+Commands for inspecting Cognito user pools and clients, adding individual users, and exporting/importing Cognito users.
 
 ---
 
@@ -50,6 +50,45 @@ dalmatian cognito show-client -i <infrastructure> -e <environment> -p <pool> -c 
 
 - `0` — Client details printed.
 - Non-zero — Missing `-i`/`-e`/`-p`/`-c`, `-h`, pool or client not found, or Cognito API failure.
+
+---
+
+## `dalmatian cognito add-user`
+
+**Safety:** Potentially disruptive / Sensitive (handles a password; `-G` prints one)
+
+Creates a single user with a verified email and no invitation email, and optionally adds it to groups. By default the password is temporary: the user is left in `FORCE_CHANGE_PASSWORD` and must set their own password at first sign-in, before the pool's temporary password validity (7 days on Dalmatian pools) runs out. Use it for operator-provisioned pools such as staff pools, where nothing sends invitations. Pass `-P` only for an application that cannot handle Cognito's `NEW_PASSWORD_REQUIRED` challenge.
+
+### Syntax
+
+```bash
+dalmatian cognito add-user -i <infrastructure> -e <environment> -p <pool> -u <email> [-g <group>]... [-G] [-P] [-h]
+```
+
+### Required options
+
+- `-i <infrastructure>`, `-e <environment>`, `-p <pool>`
+- `-u <email>` — Email address of the new user. Pools use email as the username.
+
+### Optional options
+
+- `-g <group>` — Add the user to this group. Repeat for more than one. Every group is checked to exist before the user is created.
+- `-G` — Generate a password (three hyphen-joined groups of eight letters and digits) and print it once on stdout.
+- `-P` — Make the password permanent instead of temporary. The operator then knows the user's ongoing password, so prefer the default wherever the application supports first-sign-in password changes.
+
+Without `-G`, the password is prompted for twice on a terminal, or read from the first line of stdin otherwise.
+
+### Safety notes
+
+- **The password never appears in process arguments.** It is passed to the AWS CLI in a `--cli-input-json` file created with mode `0600` in a private temporary directory and removed on exit.
+- **The pool's password policy is enforced on create.** The password goes to `admin-create-user` as the temporary password, so one that breaks the policy fails before any user exists, including with `-P`.
+- **A failure after create leaves a user behind.** With `-P`, if `admin-set-user-password` fails, the user exists in `FORCE_CHANGE_PASSWORD` and the command says so. If a group addition fails, the user exists without that group (or any after it) and the command names the group. Fix the user by hand or delete it before re-running, since a re-run fails on the existing username.
+- **With `-G`, the password is printed to your terminal** as soon as the user is created, so it is still shown if a later step fails. Pass it on through a secure channel and clear your scrollback.
+
+### Exit states
+
+- `0` — User created (with a temporary password, or a permanent one with `-P`) and added to every requested group.
+- Non-zero — Missing required flags, `-h`, empty password, mismatched confirmation, pool or group not found, username already exists, password rejected by the pool policy, or Cognito API failure.
 
 ---
 
