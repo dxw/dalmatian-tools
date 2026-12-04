@@ -1,0 +1,607 @@
+{
+  "infrastructure": "example-infra",
+  "environment": "staging",
+  "nodes": [
+    {
+      "id": "alb_api",
+      "kind": "alb",
+      "label": "Load balancer",
+      "detail": "Public HTTPS",
+      "audience": "client",
+      "group": "subnet_tier_public",
+      "attrs": {
+        "arn": "arn:aws:elasticloadbalancing:eu-west-2:123456789012:loadbalancer/app/example-infra-staging-api/1a2b3c4d5e6f7081",
+        "name": "example-infra-staging-api",
+        "dns_name": "example-infra-staging-api-1234567890.eu-west-2.elb.amazonaws.com"
+      }
+    },
+    {
+      "id": "alb_shared_shared",
+      "kind": "alb",
+      "label": "Load balancer",
+      "detail": "Shared load balancer",
+      "audience": "client",
+      "group": "subnet_tier_public",
+      "attrs": {
+        "arn": "arn:aws:elasticloadbalancing:eu-west-2:123456789012:loadbalancer/app/example-infra-staging-shared/50dc6c495c0c9188",
+        "name": "example-infra-staging-shared",
+        "dns_name": "example-infra-staging-shared-1234567890.eu-west-2.elb.amazonaws.com"
+      }
+    },
+    {
+      "id": "aurora_reporting",
+      "kind": "aurora",
+      "label": "Database",
+      "detail": "Aurora PostgreSQL 15",
+      "audience": "client",
+      "group": "subnet_tier_private",
+      "attrs": {
+        "identifier": "exampleinfrareportingstaging",
+        "arn": "arn:aws:rds:eu-west-2:123456789012:cluster:exampleinfrareportingstaging",
+        "endpoint": "exampleinfrareportingstaging.cluster-abcdefghijkl.eu-west-2.rds.amazonaws.com"
+      }
+    },
+    {
+      "id": "cloudfront_web",
+      "kind": "cloudfront",
+      "label": "www.example.com",
+      "detail": "Also web.staging.example-infra.example.com",
+      "audience": "client",
+      "group": null,
+      "attrs": {
+        "arn": "arn:aws:cloudfront::123456789012:distribution/E1A2B3C4D5E6F7",
+        "distribution_id": "E1A2B3C4D5E6F7",
+        "aliases": [
+          "www.example.com",
+          "web.staging.example-infra.example.com"
+        ],
+        "domain_name": "d1234abcd5678.cloudfront.net",
+        "web_acl": "arn:aws:wafv2:us-east-1:123456789012:global/webacl/example-infra-staging-cf-web-acl/0a1b2c3d-1111-2222-3333-444455556666"
+      }
+    },
+    {
+      "id": "codebuild_api",
+      "kind": "codebuild",
+      "label": "example-infra-api-staging-codebuild",
+      "detail": "CodeBuild project",
+      "audience": "engineer",
+      "group": null,
+      "attrs": {
+        "arn": "arn:aws:codebuild:eu-west-2:123456789012:project/example-infra-api-staging-codebuild"
+      }
+    },
+    {
+      "id": "codebuild_web",
+      "kind": "codebuild",
+      "label": "example-infra-web-staging-codebuild",
+      "detail": "CodeBuild project",
+      "audience": "engineer",
+      "group": null,
+      "attrs": {
+        "arn": "arn:aws:codebuild:eu-west-2:123456789012:project/example-infra-web-staging-codebuild"
+      }
+    },
+    {
+      "id": "cognito_main",
+      "kind": "cognito",
+      "label": "User sign-in",
+      "detail": "Cognito user pool",
+      "audience": "client",
+      "group": null,
+      "attrs": {
+        "user_pool_id": "eu-west-2_AbCdEfGhI",
+        "name": "example-infra-ecs-staging-ecs-auth"
+      }
+    },
+    {
+      "id": "dns_zone_1",
+      "kind": "dns",
+      "label": "DNS",
+      "detail": "Route 53 hosted zone",
+      "audience": "client",
+      "group": null,
+      "attrs": {
+        "zone_id": "Z0123456789ABCDEFGHIJ",
+        "name": "staging.example-infra.dalmatian.example.com."
+      }
+    },
+    {
+      "id": "ecr_api",
+      "kind": "ecr",
+      "label": "example-infra-api-staging",
+      "detail": "ECR repository",
+      "audience": "engineer",
+      "group": null,
+      "attrs": {
+        "arn": "arn:aws:ecr:eu-west-2:123456789012:repository/example-infra-api-staging",
+        "uri": "123456789012.dkr.ecr.eu-west-2.amazonaws.com/example-infra-api-staging"
+      }
+    },
+    {
+      "id": "ecr_web",
+      "kind": "ecr",
+      "label": "example-infra-web-staging",
+      "detail": "ECR repository",
+      "audience": "engineer",
+      "group": null,
+      "attrs": {
+        "arn": "arn:aws:ecr:eu-west-2:123456789012:repository/example-infra-web-staging",
+        "uri": "123456789012.dkr.ecr.eu-west-2.amazonaws.com/example-infra-web-staging"
+      }
+    },
+    {
+      "id": "ecs_cluster_main",
+      "kind": "ecs_cluster",
+      "label": "ECS cluster",
+      "detail": "example-infra-staging",
+      "audience": "engineer",
+      "group": "subnet_tier_private",
+      "attrs": {
+        "arn": "arn:aws:ecs:eu-west-2:123456789012:cluster/example-infra-staging"
+      }
+    },
+    {
+      "id": "ecs_cluster_workers",
+      "kind": "ecs_cluster",
+      "label": "ECS cluster",
+      "detail": "example-infra-staging-workers",
+      "audience": "engineer",
+      "group": "subnet_tier_private",
+      "attrs": {
+        "arn": "arn:aws:ecs:eu-west-2:123456789012:cluster/example-infra-staging-workers"
+      }
+    },
+    {
+      "id": "ecs_service_api",
+      "kind": "ecs_service",
+      "label": "api",
+      "detail": "Container service",
+      "audience": "client",
+      "group": "ecs_cluster_main",
+      "attrs": {
+        "arn": "arn:aws:ecs:eu-west-2:123456789012:service/example-infra-staging/api",
+        "desired_count": 1,
+        "task_definition": "example-infra-staging-api:12"
+      }
+    },
+    {
+      "id": "ecs_service_web",
+      "kind": "ecs_service",
+      "label": "web",
+      "detail": "Container service",
+      "audience": "client",
+      "group": "ecs_cluster_main",
+      "attrs": {
+        "arn": "arn:aws:ecs:eu-west-2:123456789012:service/example-infra-staging/web",
+        "desired_count": 2,
+        "task_definition": "example-infra-staging-web:12"
+      }
+    },
+    {
+      "id": "ecs_service_web_sidekiq_worker",
+      "kind": "ecs_service",
+      "label": "web-sidekiq-worker",
+      "detail": "Container service",
+      "audience": "client",
+      "group": "ecs_cluster_main",
+      "attrs": {
+        "arn": "arn:aws:ecs:eu-west-2:123456789012:service/example-infra-staging/web-sidekiq-worker",
+        "desired_count": 1,
+        "task_definition": "example-infra-staging-web-sidekiq-worker:12"
+      }
+    },
+    {
+      "id": "ecs_service_worker",
+      "kind": "ecs_service",
+      "label": "worker",
+      "detail": "Container service",
+      "audience": "client",
+      "group": "ecs_cluster_workers",
+      "attrs": {
+        "arn": "arn:aws:ecs:eu-west-2:123456789012:service/example-infra-staging-workers/worker",
+        "desired_count": 1,
+        "task_definition": "example-infra-staging-workers-worker:12"
+      }
+    },
+    {
+      "id": "efs_main",
+      "kind": "efs",
+      "label": "Shared file storage",
+      "detail": "Network file system",
+      "audience": "client",
+      "group": "subnet_tier_private",
+      "attrs": {
+        "file_system_id": "fs-0123456789abcdef0",
+        "arn": "arn:aws:elasticfilesystem:eu-west-2:123456789012:file-system/fs-0123456789abcdef0",
+        "name": "example-infra-staging-shared-storage-efs"
+      }
+    },
+    {
+      "id": "elasticache_cache",
+      "kind": "elasticache",
+      "label": "Cache",
+      "detail": "Redis",
+      "audience": "client",
+      "group": "subnet_tier_private",
+      "attrs": {
+        "replication_group_id": "id-5672d-d9390-b0359",
+        "arn": "arn:aws:elasticache:eu-west-2:123456789012:replicationgroup:id-5672d-d9390-b0359",
+        "node_type": "cache.t4g.micro"
+      }
+    },
+    {
+      "id": "elasticache_sessions",
+      "kind": "elasticache",
+      "label": "Cache",
+      "detail": "Valkey",
+      "audience": "client",
+      "group": "subnet_tier_private",
+      "attrs": {
+        "replication_group_id": "id-5672d-d9390-78179-valkey",
+        "arn": "arn:aws:elasticache:eu-west-2:123456789012:replicationgroup:id-5672d-d9390-78179-valkey",
+        "node_type": "cache.t4g.small"
+      }
+    },
+    {
+      "id": "nat_main",
+      "kind": "nat",
+      "label": "NAT gateway",
+      "detail": "Outbound internet",
+      "audience": "engineer",
+      "group": "subnet_tier_public",
+      "attrs": {
+        "nat_gateway_id": "nat-0a1b2c3d4e5f60718",
+        "public_ips": [
+          "203.0.113.10"
+        ]
+      }
+    },
+    {
+      "id": "opensearch_search",
+      "kind": "opensearch",
+      "label": "Search",
+      "detail": "OpenSearch 2.11",
+      "audience": "client",
+      "group": "subnet_tier_private",
+      "attrs": {
+        "domain_name": "id-5672d-d9390-3559d",
+        "arn": "arn:aws:es:eu-west-2:123456789012:domain/id-5672d-d9390-3559d",
+        "endpoint": "vpc-id-5672d-d9390-3559d-abcdefghijkl.eu-west-2.es.amazonaws.com",
+        "instance_type": "t3.small.search",
+        "instance_count": 2
+      }
+    },
+    {
+      "id": "pipeline_api",
+      "kind": "pipeline",
+      "label": "api pipeline",
+      "detail": "CodePipeline",
+      "audience": "client",
+      "group": null,
+      "attrs": {
+        "name": "example-infra-api-staging-build-and-deploy",
+        "arn": "arn:aws:codepipeline:eu-west-2:123456789012:example-infra-api-staging-build-and-deploy",
+        "repository": "example-org/example-app",
+        "branch": "develop"
+      }
+    },
+    {
+      "id": "pipeline_web",
+      "kind": "pipeline",
+      "label": "web pipeline",
+      "detail": "CodePipeline",
+      "audience": "client",
+      "group": null,
+      "attrs": {
+        "name": "example-infra-web-staging-build-and-deploy",
+        "arn": "arn:aws:codepipeline:eu-west-2:123456789012:example-infra-web-staging-build-and-deploy",
+        "repository": "example-org/example-app",
+        "branch": "main"
+      }
+    },
+    {
+      "id": "rds_main",
+      "kind": "rds",
+      "label": "Database",
+      "detail": "PostgreSQL 16",
+      "audience": "client",
+      "group": "subnet_tier_private",
+      "attrs": {
+        "identifier": "exampleinframainstaging",
+        "arn": "arn:aws:rds:eu-west-2:123456789012:db:exampleinframainstaging",
+        "endpoint": "exampleinframainstaging.abcdefghijkl.eu-west-2.rds.amazonaws.com",
+        "class": "db.t4g.medium"
+      }
+    },
+    {
+      "id": "repository_example_org_example_app",
+      "kind": "repository",
+      "label": "example-org/example-app",
+      "detail": "Git repository",
+      "audience": "client",
+      "group": null,
+      "attrs": {
+        "repository": "example-org/example-app"
+      }
+    },
+    {
+      "id": "s3_example_infra_uploads",
+      "kind": "s3",
+      "label": "File storage",
+      "detail": "S3 bucket",
+      "audience": "client",
+      "group": null,
+      "attrs": {
+        "bucket": "example-infra-uploads"
+      }
+    },
+    {
+      "id": "subnet_tier_private",
+      "kind": "subnet_tier",
+      "label": "Private subnets",
+      "detail": "3 AZs",
+      "audience": "engineer",
+      "group": "vpc_main",
+      "attrs": {
+        "subnet_ids": [
+          "subnet-0011111111111111",
+          "subnet-0111111111111111",
+          "subnet-0211111111111111"
+        ]
+      }
+    },
+    {
+      "id": "subnet_tier_public",
+      "kind": "subnet_tier",
+      "label": "Public subnets",
+      "detail": "2 AZs",
+      "audience": "engineer",
+      "group": "vpc_main",
+      "attrs": {
+        "subnet_ids": [
+          "subnet-0311111111111111",
+          "subnet-0411111111111111"
+        ]
+      }
+    },
+    {
+      "id": "users_internet",
+      "kind": "users",
+      "label": "Users",
+      "detail": "Public internet",
+      "audience": "client",
+      "group": null,
+      "attrs": {}
+    },
+    {
+      "id": "vpc_main",
+      "kind": "vpc",
+      "label": "VPC",
+      "detail": "10.0.0.0/16",
+      "audience": "engineer",
+      "group": null,
+      "attrs": {
+        "vpc_id": "vpc-0a1b2c3d4e5f60718",
+        "cidr": "10.0.0.0/16"
+      }
+    },
+    {
+      "id": "waf_cloudfront",
+      "kind": "waf",
+      "label": "Web application firewall",
+      "detail": "AWS WAF",
+      "audience": "client",
+      "group": null,
+      "attrs": {
+        "arn": "arn:aws:wafv2:us-east-1:123456789012:global/webacl/example-infra-staging-cf-web-acl/0a1b2c3d-1111-2222-3333-444455556666",
+        "name": "example-infra-staging-cf-web-acl"
+      }
+    },
+    {
+      "id": "waf_main",
+      "kind": "waf",
+      "label": "Web application firewall",
+      "detail": "AWS WAF",
+      "audience": "client",
+      "group": null,
+      "attrs": {
+        "arn": "arn:aws:wafv2:eu-west-2:123456789012:regional/webacl/example-infra-main-waf-staging-main-acl/a1b2c3d4-1111-2222-3333-444455556666",
+        "name": "example-infra-main-waf-staging-main-acl"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "alb_api",
+      "to": "ecs_service_api",
+      "label": "HTTPS",
+      "audience": "client"
+    },
+    {
+      "from": "alb_shared_shared",
+      "to": "ecs_service_web",
+      "label": "HTTPS",
+      "audience": "client"
+    },
+    {
+      "from": "cloudfront_web",
+      "to": "alb_shared_shared",
+      "label": "HTTPS",
+      "audience": "client"
+    },
+    {
+      "from": "codebuild_api",
+      "to": "ecr_api",
+      "label": "pushes",
+      "audience": "engineer"
+    },
+    {
+      "from": "codebuild_web",
+      "to": "ecr_web",
+      "label": "pushes",
+      "audience": "engineer"
+    },
+    {
+      "from": "dns_zone_1",
+      "to": "cloudfront_web",
+      "label": "",
+      "audience": "client"
+    },
+    {
+      "from": "ecr_api",
+      "to": "ecs_service_api",
+      "label": "image",
+      "audience": "engineer"
+    },
+    {
+      "from": "ecr_web",
+      "to": "ecs_service_web",
+      "label": "image",
+      "audience": "engineer"
+    },
+    {
+      "from": "ecs_service_api",
+      "to": "efs_main",
+      "label": "NFS",
+      "audience": "client"
+    },
+    {
+      "from": "ecs_service_api",
+      "to": "elasticache_sessions",
+      "label": "",
+      "audience": "client"
+    },
+    {
+      "from": "ecs_service_api",
+      "to": "opensearch_search",
+      "label": "",
+      "audience": "client"
+    },
+    {
+      "from": "ecs_service_web",
+      "to": "efs_main",
+      "label": "NFS",
+      "audience": "client"
+    },
+    {
+      "from": "ecs_service_web",
+      "to": "elasticache_cache",
+      "label": "",
+      "audience": "client"
+    },
+    {
+      "from": "ecs_service_web",
+      "to": "rds_main",
+      "label": "",
+      "audience": "client"
+    },
+    {
+      "from": "ecs_service_web",
+      "to": "s3_example_infra_uploads",
+      "label": "rw",
+      "audience": "client"
+    },
+    {
+      "from": "ecs_service_web_sidekiq_worker",
+      "to": "efs_main",
+      "label": "NFS",
+      "audience": "client"
+    },
+    {
+      "from": "ecs_service_web_sidekiq_worker",
+      "to": "elasticache_cache",
+      "label": "",
+      "audience": "client"
+    },
+    {
+      "from": "ecs_service_web_sidekiq_worker",
+      "to": "rds_main",
+      "label": "",
+      "audience": "client"
+    },
+    {
+      "from": "ecs_service_web_sidekiq_worker",
+      "to": "s3_example_infra_uploads",
+      "label": "rw",
+      "audience": "client"
+    },
+    {
+      "from": "ecs_service_worker",
+      "to": "aurora_reporting",
+      "label": "",
+      "audience": "client"
+    },
+    {
+      "from": "ecs_service_worker",
+      "to": "rds_main",
+      "label": "",
+      "audience": "client"
+    },
+    {
+      "from": "pipeline_api",
+      "to": "codebuild_api",
+      "label": "builds",
+      "audience": "engineer"
+    },
+    {
+      "from": "pipeline_api",
+      "to": "ecs_service_api",
+      "label": "deploys",
+      "audience": "client"
+    },
+    {
+      "from": "pipeline_web",
+      "to": "codebuild_web",
+      "label": "builds",
+      "audience": "engineer"
+    },
+    {
+      "from": "pipeline_web",
+      "to": "ecs_service_web",
+      "label": "deploys",
+      "audience": "client"
+    },
+    {
+      "from": "repository_example_org_example_app",
+      "to": "pipeline_api",
+      "label": "develop",
+      "audience": "client"
+    },
+    {
+      "from": "repository_example_org_example_app",
+      "to": "pipeline_web",
+      "label": "main",
+      "audience": "client"
+    },
+    {
+      "from": "users_internet",
+      "to": "waf_cloudfront",
+      "label": "",
+      "audience": "client"
+    },
+    {
+      "from": "users_internet",
+      "to": "waf_main",
+      "label": "",
+      "audience": "client"
+    },
+    {
+      "from": "waf_cloudfront",
+      "to": "cloudfront_web",
+      "label": "filters",
+      "audience": "client"
+    },
+    {
+      "from": "waf_main",
+      "to": "alb_api",
+      "label": "filters",
+      "audience": "client"
+    },
+    {
+      "from": "waf_main",
+      "to": "alb_shared_shared",
+      "label": "filters",
+      "audience": "client"
+    }
+  ]
+}

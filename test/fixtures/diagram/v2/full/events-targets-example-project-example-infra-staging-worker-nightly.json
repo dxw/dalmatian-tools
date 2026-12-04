@@ -1,0 +1,17 @@
+{
+  "Targets": [
+    {
+      "Id": "example-project-example-infra-staging-worker-nightly",
+      "Arn": "arn:aws:ecs:eu-west-2:123456789012:cluster/example-project-example-infra-staging-infrastructure",
+      "RoleArn": "arn:aws:iam::123456789012:role/example-project-example-infra-staging-c3c3c3",
+      "Input": "{}",
+      "EcsParameters": {
+        "TaskDefinitionArn": "arn:aws:ecs:eu-west-2:123456789012:task-definition/example-project-example-infra-staging-worker_nightly:3",
+        "TaskCount": 1,
+        "EnableECSManagedTags": false,
+        "EnableExecuteCommand": false,
+        "PropagateTags": "TASK_DEFINITION"
+      }
+    }
+  ]
+}

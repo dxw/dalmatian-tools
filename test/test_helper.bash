@@ -423,6 +423,16 @@ run_command() {
     ' bash "$app_root" "$DALMATIAN_ROOT" "$script" "$@"
 }
 
+# run_command with stdin, stdout and stderr on a pseudo-terminal, for commands
+# that act differently when writing to a terminal. Sets $status only: the
+# terminal's output is discarded, so assert on the files the command writes.
+run_command_in_terminal() {
+  run python3 -c '
+import os, pty, sys
+sys.exit(os.waitstatus_to_exitcode(pty.spawn(sys.argv[1:], lambda fd: (os.read(fd, 65536)))))
+' bash -c "$(declare -f run_command); run_command \"\$@\"" bash "$@" < /dev/null
+}
+
 # Make a command's re-entrant "$APP_ROOT/bin/dalmatian" calls hit a stub.
 #
 # Distinct from stub_dalmatian, which repoints APP_ROOT for a *function* under
@@ -506,4 +516,85 @@ assert_call_args() {
     fail "$(printf 'expected a stub call with exactly this argv:\n%s\nargv calls recorded:\n%s' \
       "$expected" "$(cat "$DALMATIAN_STUB_ARGV_LOG")")"
   fi
+}
+
+# The run-command stub key for a v2 diagram call on example-infra staging,
+# made with the profile resolve_aws_profile finds for it (example-account):
+# the service, operation and any arguments, sanitised as _dispatch does.
+# The dispatcher walks keys back, so the arguments only need to go as far as
+# the one that tells two calls to the same operation apart.
+diagram_v2_key() {
+  local key="dalmatian-aws-run_command-p-example_account" arg
+
+  for arg in "$@"
+  do
+    arg="${arg#--}"
+    arg="${arg#-}"
+    key="$key-${arg//[^A-Za-z0-9_]/_}"
+  done
+  printf '%s' "$key"
+}
+
+# After stub_cli or stub_dalmatian, answer every call diagram_v2_fetch makes
+# for example-infra staging with the responses that make up
+# test/fixtures/diagram/v2/full, after resolving its AWS profile.
+#
+# Most come straight from that raw directory. The calls the fetch filters
+# client-side (list-everything calls with no ARN filter of their own) are
+# served from v2/stub instead, whose responses add a decoy from another
+# infrastructure, so a fetch that forgets to filter no longer reproduces
+# the full fixture. Elasticache is split back into its two calls there too.
+stub_diagram_v2_estate() {
+  local full="diagram/v2/full" stub="diagram/v2/stub"
+  local lb="arn:aws:elasticloadbalancing:eu-west-2:123456789012:listener/app/ccb69c87-07d471/50dc6c495c0c9188"
+  local task="arn:aws:ecs:eu-west-2:123456789012:task-definition/example-project-example-infra-staging"
+  local role="example-project-example-infra-staging"
+
+  stub_response_file dalmatian-deploy-list_infrastructures list-infrastructures.json
+  stub_response aws-configure-list_profiles example-account
+
+  stub_response_file "$(diagram_v2_key resourcegroupstaggingapi get-resources)" "$full/tagged-regional.json"
+  stub_response_file "$(diagram_v2_key resourcegroupstaggingapi get-resources --tag-filters \
+    Key=Infrastructure,Values=example-infra Key=Environment,Values=staging --region us-east-1)" \
+    "$full/tagged-us-east-1.json"
+  stub_response_file "$(diagram_v2_key cloudfront get-distribution-config --id E1A2B3C4D5E6F7)" \
+    "$full/cloudfront-E1A2B3C4D5E6F7.json"
+  stub_response_file "$(diagram_v2_key wafv2 get-web-acl --name example-project-example-infra-staging-main)" \
+    "$full/wafv2-example-project-example-infra-staging-main.json"
+  stub_response_file "$(diagram_v2_key elbv2 describe-load-balancers)" "$full/elbv2-load-balancers.json"
+  stub_response_file "$(diagram_v2_key elbv2 describe-listeners)" "$full/elbv2-listeners-ccb69c87-07d471.json"
+  stub_response_file "$(diagram_v2_key elbv2 describe-rules --listener-arn "$lb/a1b2c3d4e5f60718")" \
+    "$full/elbv2-rules-a1b2c3d4e5f60718.json"
+  stub_response_file "$(diagram_v2_key elbv2 describe-rules --listener-arn "$lb/0f1e2d3c4b5a6978")" \
+    "$full/elbv2-rules-0f1e2d3c4b5a6978.json"
+  stub_response_file "$(diagram_v2_key elbv2 describe-target-groups)" "$full/elbv2-target-groups.json"
+  stub_response_file "$(diagram_v2_key ecs describe-clusters)" "$full/ecs-clusters.json"
+  stub_response_file "$(diagram_v2_key ecs describe-services)" \
+    "$full/ecs-services-example-project-example-infra-staging-infrastructure.json"
+  stub_response_file "$(diagram_v2_key ecs describe-task-definition --task-definition "$task-web:42")" \
+    "$full/ecs-taskdef-example-project-example-infra-staging-web.json"
+  stub_response_file "$(diagram_v2_key ecs describe-task-definition --task-definition "$task-worker:7")" \
+    "$full/ecs-taskdef-example-project-example-infra-staging-worker.json"
+  stub_response_file "$(diagram_v2_key iam list-attached-role-policies --role-name "$role-e7a3d9")" \
+    "$full/iam-attached-$role-e7a3d9.json"
+  stub_response_file "$(diagram_v2_key iam list-attached-role-policies --role-name "$role-fe198e")" \
+    "$full/iam-attached-$role-fe198e.json"
+  stub_response_file "$(diagram_v2_key autoscaling describe-auto-scaling-groups)" "$full/asg.json"
+  stub_response_file "$(diagram_v2_key rds describe-db-instances)" "$full/rds-instances.json"
+  stub_response_file "$(diagram_v2_key rds describe-db-clusters)" "$full/rds-clusters.json"
+  stub_response_file "$(diagram_v2_key elasticache describe-replication-groups)" \
+    "$stub/elasticache-describe-replication-groups.json"
+  stub_response_file "$(diagram_v2_key elasticache describe-serverless-caches)" \
+    "$stub/elasticache-describe-serverless-caches.json"
+  stub_response_file "$(diagram_v2_key efs describe-file-systems)" "$stub/efs-describe-file-systems.json"
+  stub_response_file "$(diagram_v2_key ec2 describe-security-groups)" "$full/security-groups.json"
+  stub_response_file "$(diagram_v2_key ec2 describe-vpcs)" "$full/vpc.json"
+  stub_response_file "$(diagram_v2_key ec2 describe-subnets)" "$full/subnets.json"
+  stub_response_file "$(diagram_v2_key ec2 describe-nat-gateways)" "$full/nat.json"
+  stub_response_file "$(diagram_v2_key events list-rules)" "$stub/events-list-rules.json"
+  stub_response_file "$(diagram_v2_key events list-targets-by-rule)" \
+    "$full/events-targets-example-project-example-infra-staging-worker-nightly.json"
+  stub_response_file "$(diagram_v2_key cognito-idp list-user-pools)" "$stub/cognito-list-user-pools.json"
+  stub_response_file "$(diagram_v2_key codepipeline get-pipeline --name "$role-ecs-service-web")" \
+    "$full/codepipeline-$role-ecs-service-web.json"
 }

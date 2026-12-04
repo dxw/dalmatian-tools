@@ -1,0 +1,41 @@
+{
+  "NatGateways": [
+    {
+      "CreateTime": "2026-01-01T00:00:00+00:00",
+      "NatGatewayAddresses": [
+        {
+          "AllocationId": "eipalloc-0123456789abcdef0",
+          "NetworkInterfaceId": "eni-0123456789abcdef0",
+          "PrivateIp": "10.0.0.10",
+          "PublicIp": "203.0.113.10",
+          "AssociationId": "eipassoc-0123456789abcdef0",
+          "IsPrimary": true,
+          "Status": "succeeded"
+        }
+      ],
+      "NatGatewayId": "nat-0123456789abcdef0",
+      "State": "available",
+      "SubnetId": "subnet-0aaa1111bbbb2222c",
+      "VpcId": "vpc-0abc123def4567890",
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "example-project"
+        },
+        {
+          "Key": "Infrastructure",
+          "Value": "example-infra"
+        },
+        {
+          "Key": "Environment",
+          "Value": "staging"
+        },
+        {
+          "Key": "Prefix",
+          "Value": "example-project-example-infra-staging"
+        }
+      ],
+      "ConnectivityType": "public"
+    }
+  ]
+}

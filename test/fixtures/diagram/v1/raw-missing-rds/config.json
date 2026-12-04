@@ -1,0 +1,136 @@
+{
+  "account_id": "123456789012",
+  "services": [
+    {
+      "name": "web",
+      "container_port": 3000,
+      "image_source": "build_from_github_repo",
+      "cloudfront": {
+        "create": true
+      },
+      "workers": [
+        {
+          "name": "sidekiq"
+        }
+      ]
+    },
+    {
+      "name": "api",
+      "container_port": 8080,
+      "image_source": "build_from_github_repo"
+    },
+    {
+      "name": "worker",
+      "launch_on": [
+        "staging"
+      ],
+      "launch_on_cluster": "workers"
+    },
+    {
+      "name": "admin",
+      "launch_on": [
+        "prod"
+      ]
+    },
+    {
+      "name": "logspout",
+      "daemon": true
+    }
+  ],
+  "shared_loadbalancer": [
+    {
+      "name": "shared",
+      "in_use_by": [
+        "web",
+        "ghost"
+      ]
+    }
+  ],
+  "rds": [
+    {
+      "identifier": "main",
+      "engine": "postgres",
+      "engine_version": "16.4",
+      "in_use_by": [
+        "web",
+        "worker"
+      ]
+    }
+  ],
+  "aurora": [
+    {
+      "identifier": "reporting",
+      "engine": "aurora-postgresql",
+      "in_use_by": [
+        "worker"
+      ]
+    }
+  ],
+  "elasticache_cluster": [
+    {
+      "identifier": "cache",
+      "engine": "redis",
+      "in_use_by": [
+        "web",
+        "ghost"
+      ]
+    },
+    {
+      "identifier": "sessions",
+      "engine": "valkey",
+      "in_use_by": [
+        "api"
+      ]
+    }
+  ],
+  "opensearch_cluster": [
+    {
+      "identifier": "search",
+      "in_use_by": [
+        "api"
+      ]
+    }
+  ],
+  "s3": [
+    {
+      "name": "example-infra-uploads",
+      "policy": {
+        "staging": {
+          "rw": {
+            "services": [
+              "web"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "waf": [
+    {
+      "name": "main",
+      "associations": {
+        "shared_loadbalancers": [
+          "shared"
+        ],
+        "service_loadbalancers": [
+          "api"
+        ],
+        "service_cloudfront": [
+          "web"
+        ]
+      }
+    }
+  ],
+  "environments": {
+    "staging": {
+      "enable_efs": "true",
+      "enable_cognito_auth": true,
+      "extra_ecs_clusters": [
+        {
+          "name": "workers"
+        }
+      ]
+    },
+    "prod": {}
+  }
+}

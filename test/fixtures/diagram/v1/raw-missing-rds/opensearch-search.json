@@ -1,0 +1,12 @@
+{
+  "DomainStatus": {
+    "DomainId": "123456789012/id-5672d-d9390-3559d",
+    "DomainName": "id-5672d-d9390-3559d",
+    "ARN": "arn:aws:es:eu-west-2:123456789012:domain/id-5672d-d9390-3559d",
+    "Created": true,
+    "Deleted": false,
+    "Endpoints": {"vpc": "vpc-id-5672d-d9390-3559d-abcdefghijkl.eu-west-2.es.amazonaws.com"},
+    "EngineVersion": "OpenSearch_2.11",
+    "ClusterConfig": {"InstanceType": "t3.small.search", "InstanceCount": 2}
+  }
+}

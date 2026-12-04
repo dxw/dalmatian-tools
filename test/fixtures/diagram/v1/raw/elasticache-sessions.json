@@ -1,0 +1,12 @@
+{
+  "ReplicationGroups": [
+    {
+      "ReplicationGroupId": "id-5672d-d9390-78179-valkey",
+      "Description": "ElastiCache replication group for example-infra-staging-sessions",
+      "Status": "available",
+      "CacheNodeType": "cache.t4g.small",
+      "Engine": "valkey",
+      "ARN": "arn:aws:elasticache:eu-west-2:123456789012:replicationgroup:id-5672d-d9390-78179-valkey"
+    }
+  ]
+}

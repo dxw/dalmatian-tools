@@ -107,6 +107,21 @@ use_v1_config() {
   esac
 }
 
+@test "diagram and its infrastructure command are offered under both versions" {
+  complete_line dalmatian di
+  assert_candidates "diagram"
+
+  complete_line dalmatian diagram ""
+  assert_candidates "infrastructure"
+
+  use_version v1
+  complete_line dalmatian diagram ""
+  assert_candidates "infrastructure"
+
+  complete_line dalmatian diagram infrastructure -
+  assert_candidates "-a -e -f -h -i -o"
+}
+
 @test "the top level offers its own flags" {
   complete_line dalmatian -
   assert_success

@@ -1,0 +1,18 @@
+{
+  "DBClusters": [
+    {
+      "DBClusterIdentifier": "exampleinfrareportingstaging",
+      "Engine": "aurora-postgresql",
+      "EngineVersion": "15.4",
+      "Status": "available",
+      "Endpoint": "exampleinfrareportingstaging.cluster-abcdefghijkl.eu-west-2.rds.amazonaws.com",
+      "DBClusterArn": "arn:aws:rds:eu-west-2:123456789012:cluster:exampleinfrareportingstaging",
+      "VpcSecurityGroups": [
+        {
+          "VpcSecurityGroupId": "sg-0aaaaaaaaaaaaaaa1",
+          "Status": "active"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "services": [
+    {
+      "serviceArn": "arn:aws:ecs:eu-west-2:123456789012:service/example-infra-staging-workers/worker",
+      "serviceName": "worker",
+      "clusterArn": "arn:aws:ecs:eu-west-2:123456789012:cluster/example-infra-staging-workers",
+      "status": "ACTIVE",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "launchType": "EC2",
+      "taskDefinition": "arn:aws:ecs:eu-west-2:123456789012:task-definition/example-infra-staging-workers-worker:12",
+      "schedulingStrategy": "REPLICA"
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+
+# exit on failures
+set -e
+set -o pipefail
+
+usage() {
+  echo "Usage: $(basename "$0") [OPTIONS]" 1>&2
+  echo "Draw an infrastructure environment as a diagram" 1>&2
+  echo "  -h                     - help" 1>&2
+  echo "  -i <infrastructure>    - infrastructure name" 1>&2
+  echo "  -e <environment>       - environment name (e.g. 'staging' or 'prod')" 1>&2
+  echo "  -a <audience>          - client or engineer (optional, default engineer)" 1>&2
+  echo "  -f <format>            - drawio, svg, png, pdf, dot or json (optional, default svg)" 1>&2
+  echo "  -o <file>              - output file (optional; stdout when piped or redirected," 1>&2
+  echo "                           otherwise <infrastructure>-<environment>-<audience>-YYYY-MM-DD.<format>)" 1>&2
+  exit "${1:-1}"
+}
+
+# if there are no arguments passed exit with usage
+if [ $# -eq 0 ]
+then
+  usage
+fi
+
+AUDIENCE="engineer"
+FORMAT="svg"
+OUTPUT=""
+
+while getopts "i:e:a:f:o:h" opt; do
+  case $opt in
+    i)
+      INFRASTRUCTURE_NAME=$OPTARG
+      ;;
+    e)
+      ENVIRONMENT=$OPTARG
+      ;;
+    a)
+      AUDIENCE=$OPTARG
+      ;;
+    f)
+      FORMAT=$OPTARG
+      ;;
+    o)
+      OUTPUT=$OPTARG
+      ;;
+    h)
+      usage 0
+      ;;
+    *)
+      usage
+      ;;
+  esac
+done
+
+if [[
+  -z "$INFRASTRUCTURE_NAME"
+  || -z "$ENVIRONMENT"
+]]
+then
+  usage
+fi
+
+case "$AUDIENCE" in
+  client|engineer) ;;
+  *)
+    err "Audience must be 'client' or 'engineer'"
+    exit 1
+    ;;
+esac
+
+case "$FORMAT" in
+  drawio|svg|png|pdf|dot|json) ;;
+  *)
+    err "Format must be one of drawio, svg, png, pdf, dot or json"
+    exit 1
+    ;;
+esac
+
+# A diagram is never dumped on a terminal: without -o it goes to stdout only
+# when that is a pipe or a file
+if [ -z "$OUTPUT" ] && [ -t 1 ]
+then
+  OUTPUT="$(diagram_default_output -i "$INFRASTRUCTURE_NAME" -e "$ENVIRONMENT" -a "$AUDIENCE" -f "$FORMAT")"
+fi
+
+if ! is_installed dot
+then
+  err "Graphviz 'dot' is required: brew install graphviz"
+  exit 1
+fi
+
+RAW_DIR="$(mktemp -d)"
+trap 'rm -rf "$RAW_DIR"' EXIT
+
+log_info -l "Fetching $INFRASTRUCTURE_NAME $ENVIRONMENT resources..." -q "$QUIET_MODE" >&2
+diagram_v2_fetch -i "$INFRASTRUCTURE_NAME" -e "$ENVIRONMENT" -d "$RAW_DIR"
+
+diagram_v2_graph -i "$INFRASTRUCTURE_NAME" -e "$ENVIRONMENT" -d "$RAW_DIR" \
+  | diagram_filter_audience "$AUDIENCE" \
+  | diagram_render -f "$FORMAT" ${OUTPUT:+-o "$OUTPUT"}
+
+if [ -n "$OUTPUT" ]
+then
+  log_info -l "Wrote $OUTPUT" -q "$QUIET_MODE" >&2
+fi

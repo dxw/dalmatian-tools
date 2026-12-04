@@ -1,0 +1,6 @@
+{"infrastructure":"example-infra","environment":"staging",
+ "nodes":[
+  {"id":"ecs_cluster_main","kind":"ecs_cluster","label":"ECS cluster","detail":"","audience":"engineer","group":null,"attrs":{}},
+  {"id":"ecs_service_web","kind":"ecs_service","label":"web","detail":"","audience":"client","group":"ecs_cluster_main","attrs":{}}
+ ],
+ "edges":[]}

@@ -1,0 +1,28 @@
+{
+  "TargetGroups": [
+    {
+      "TargetGroupArn": "arn:aws:elasticloadbalancing:eu-west-2:123456789012:targetgroup/ccb69c87-web/0123456789abcdef",
+      "TargetGroupName": "ccb69c87-web",
+      "Protocol": "HTTP",
+      "Port": 80,
+      "VpcId": "vpc-0abc123def4567890",
+      "HealthCheckProtocol": "HTTP",
+      "HealthCheckPort": "traffic-port",
+      "HealthCheckEnabled": true,
+      "HealthCheckIntervalSeconds": 10,
+      "HealthCheckTimeoutSeconds": 5,
+      "HealthyThresholdCount": 3,
+      "UnhealthyThresholdCount": 5,
+      "HealthCheckPath": "/",
+      "Matcher": {
+        "HttpCode": "200,301,302"
+      },
+      "LoadBalancerArns": [
+        "arn:aws:elasticloadbalancing:eu-west-2:123456789012:loadbalancer/app/ccb69c87-07d471/50dc6c495c0c9188"
+      ],
+      "TargetType": "instance",
+      "ProtocolVersion": "HTTP1",
+      "IpAddressType": "ipv4"
+    }
+  ]
+}

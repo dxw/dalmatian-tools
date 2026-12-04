@@ -1,0 +1,111 @@
+{
+  "services": [
+    {
+      "serviceArn": "arn:aws:ecs:eu-west-2:123456789012:service/example-project-example-infra-staging-infrastructure/web",
+      "serviceName": "web",
+      "clusterArn": "arn:aws:ecs:eu-west-2:123456789012:cluster/example-project-example-infra-staging-infrastructure",
+      "loadBalancers": [
+        {
+          "targetGroupArn": "arn:aws:elasticloadbalancing:eu-west-2:123456789012:targetgroup/ccb69c87-web/0123456789abcdef",
+          "containerName": "web",
+          "containerPort": 3000
+        }
+      ],
+      "serviceRegistries": [],
+      "status": "ACTIVE",
+      "desiredCount": 2,
+      "runningCount": 2,
+      "pendingCount": 0,
+      "capacityProviderStrategy": [
+        {
+          "capacityProvider": "example-project-example-infra-staging-infrastructure-ecs-cluster",
+          "weight": 1,
+          "base": 0
+        }
+      ],
+      "taskDefinition": "arn:aws:ecs:eu-west-2:123456789012:task-definition/example-project-example-infra-staging-web:42",
+      "deploymentConfiguration": {
+        "deploymentCircuitBreaker": {
+          "enable": false,
+          "rollback": false
+        },
+        "maximumPercent": 200,
+        "minimumHealthyPercent": 50
+      },
+      "deployments": [],
+      "events": [],
+      "createdAt": "2026-01-01T00:00:00.000000+00:00",
+      "placementConstraints": [],
+      "placementStrategy": [
+        {
+          "type": "spread",
+          "field": "attribute:ecs.availability-zone"
+        },
+        {
+          "type": "spread",
+          "field": "instanceId"
+        }
+      ],
+      "schedulingStrategy": "REPLICA",
+      "deploymentController": {
+        "type": "ECS"
+      },
+      "createdBy": "arn:aws:iam::123456789012:role/example-deploy-role",
+      "enableECSManagedTags": false,
+      "propagateTags": "NONE",
+      "enableExecuteCommand": true,
+      "availabilityZoneRebalancing": "DISABLED"
+    },
+    {
+      "serviceArn": "arn:aws:ecs:eu-west-2:123456789012:service/example-project-example-infra-staging-infrastructure/worker",
+      "serviceName": "worker",
+      "clusterArn": "arn:aws:ecs:eu-west-2:123456789012:cluster/example-project-example-infra-staging-infrastructure",
+      "loadBalancers": [],
+      "serviceRegistries": [],
+      "status": "ACTIVE",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0,
+      "capacityProviderStrategy": [
+        {
+          "capacityProvider": "example-project-example-infra-staging-infrastructure-ecs-cluster",
+          "weight": 1,
+          "base": 0
+        }
+      ],
+      "taskDefinition": "arn:aws:ecs:eu-west-2:123456789012:task-definition/example-project-example-infra-staging-worker:7",
+      "deploymentConfiguration": {
+        "deploymentCircuitBreaker": {
+          "enable": false,
+          "rollback": false
+        },
+        "maximumPercent": 200,
+        "minimumHealthyPercent": 50
+      },
+      "deployments": [],
+      "events": [],
+      "createdAt": "2026-01-01T00:00:00.000000+00:00",
+      "placementConstraints": [],
+      "placementStrategy": [
+        {
+          "type": "spread",
+          "field": "attribute:ecs.availability-zone"
+        },
+        {
+          "type": "spread",
+          "field": "instanceId"
+        }
+      ],
+      "schedulingStrategy": "REPLICA",
+      "deploymentController": {
+        "type": "ECS"
+      },
+      "createdBy": "arn:aws:iam::123456789012:role/example-deploy-role",
+      "enableECSManagedTags": false,
+      "propagateTags": "NONE",
+      "enableExecuteCommand": true,
+      "availabilityZoneRebalancing": "DISABLED"
+    }
+  ],
+  "failures": []
+}

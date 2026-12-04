@@ -30,6 +30,7 @@ When `dalmatian version` is set to `v1`, the following top-level and subcommand 
 - **`ci`:** `deploy-build-logs`, `deploy-status`
 - **`cloudfront`:** `clear-cache`, `generate-basic-auth-password-hash`, `logs`
 - **`config`:** `list-environments`, `list-infrastructures`, `list-services`, `list-services-by-buildspec`, `services-to-tsv`
+- **`diagram`:** `infrastructure`
 - **`ecs`:** `ec2-access`, `efs-restore`, `file-download`, `file-upload`, `instance-refresh`, `list-deployments`, `remove-from-transfer-bucket`, `upload-to-transfer-bucket`
 - **`elasticache`:** `list-clusters`, `reboot`
 - **`rds`:** `count-sql-backups`, `create-database`, `download-sql-backup`, `export-dump`, `get-root-password`, `import-dump`, `list-databases`, `list-instances`, `set-root-password`, `shell`, `start-sql-backup-to-s3`
@@ -205,6 +206,14 @@ Each of these scripts will first attempt to refresh your `dalmatian-config.yml` 
 - `dalmatian config list-environments ["<infrastructure>"]`
 - `dalmatian config list-infrastructures`
 - `dalmatian config services-to-tsv`
+
+### `dalmatian diagram`
+
+#### `dalmatian diagram infrastructure`
+
+`dalmatian diagram infrastructure -i "$infrastructure" -e "$environment" [-a client|engineer] [-f svg|png|pdf|dot|json|drawio] [-o "file"]`
+
+Draws one environment from `dalmatian.yml`, drawing only resources confirmed live in AWS. Unless `DALMATIAN_CONFIG_PATH` is set, the config is refreshed first: `bin/tmp/dalmatian-config` is deleted and cloned again, which needs Git and network access. A declared resource that is missing from AWS is warned about and left out; any other AWS error fails the command. It also draws the VPC, subnet tiers and NAT gateway, each pipeline's CodeBuild project and ECR repository, the environment's hosted zone and, when enabled, its Cognito user pool. A data store without `in_use_by` is linked to services by the security groups or subnets it allows in. Auto Scaling groups and ECS daemon services are not drawn; each daemon service is warned about. Without `-o`, the diagram goes to stdout when that is a pipe or a file, and is otherwise saved as `<infrastructure>-<environment>-<audience>-YYYY-MM-DD.<format>`. Safety: `client` output is Read-only, `engineer` output is Sensitive (identifiers in tooltips and properties). Full reference: [`docs/usage/diagram.md`](./usage/diagram.md).
 
 ### `dalmatian ci`
 

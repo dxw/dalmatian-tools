@@ -1,0 +1,56 @@
+{
+  "taskDefinition": {
+    "taskDefinitionArn": "arn:aws:ecs:eu-west-2:123456789012:task-definition/example-project-example-infra-staging-worker:7",
+    "containerDefinitions": [
+      {
+        "name": "worker",
+        "image": "123456789012.dkr.ecr.eu-west-2.amazonaws.com/example-project-example-infra-staging-worker:latest",
+        "cpu": 0,
+        "memory": 512,
+        "portMappings": [],
+        "essential": true,
+        "environment": [],
+        "environmentFiles": [
+          {
+            "value": "arn:aws:s3:::ccb69c87-ecs-service-env/worker.env",
+            "type": "s3"
+          }
+        ],
+        "mountPoints": [],
+        "volumesFrom": [],
+        "logConfiguration": {
+          "logDriver": "awslogs",
+          "options": {
+            "awslogs-group": "example-project-example-infra-staging-infrastructure-ecs-cluster-service-logs-worker",
+            "awslogs-region": "eu-west-2",
+            "awslogs-stream-prefix": "worker"
+          }
+        },
+        "systemControls": []
+      }
+    ],
+    "family": "example-project-example-infra-staging-worker",
+    "taskRoleArn": "arn:aws:iam::123456789012:role/example-project-example-infra-staging-fe198e",
+    "executionRoleArn": "arn:aws:iam::123456789012:role/example-project-example-infra-staging-b2b2b2",
+    "networkMode": "bridge",
+    "revision": 7,
+    "volumes": [],
+    "status": "ACTIVE",
+    "requiresAttributes": [
+      {
+        "name": "com.amazonaws.ecs.capability.task-iam-role"
+      }
+    ],
+    "placementConstraints": [],
+    "compatibilities": [
+      "EXTERNAL",
+      "EC2"
+    ],
+    "requiresCompatibilities": [
+      "EC2"
+    ],
+    "registeredAt": "2026-01-01T00:00:00.000000+00:00",
+    "registeredBy": "arn:aws:sts::123456789012:assumed-role/example-deploy-role/session"
+  },
+  "tags": []
+}

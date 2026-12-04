@@ -1,0 +1,12 @@
+{
+  "AttachedPolicies": [
+    {
+      "PolicyName": "example-project-example-infra-staging-3c4d5e",
+      "PolicyArn": "arn:aws:iam::123456789012:policy/example-project-example-infra-staging-3c4d5e"
+    },
+    {
+      "PolicyName": "example-project-reports-cognito",
+      "PolicyArn": "arn:aws:iam::123456789012:policy/example-project-reports-cognito"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "UserPools": [
+    {
+      "Id": "eu-west-2_DeCoY0000",
+      "Name": "decoy-infra-ecs-staging-ecs-auth",
+      "CreationDate": "2026-01-01T00:00:00+00:00"
+    },
+    {
+      "Id": "eu-west-2_AbCdEfGhI",
+      "Name": "example-infra-ecs-staging-ecs-auth",
+      "CreationDate": "2026-01-01T00:00:00+00:00"
+    }
+  ]
+}

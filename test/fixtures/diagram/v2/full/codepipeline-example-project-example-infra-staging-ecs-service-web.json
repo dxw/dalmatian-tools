@@ -1,0 +1,77 @@
+{
+  "pipeline": {
+    "name": "example-project-example-infra-staging-ecs-service-web",
+    "roleArn": "arn:aws:iam::123456789012:role/example-project-example-infra-staging-ecs-service-web-codepipeline",
+    "artifactStore": {
+      "type": "S3",
+      "location": "ccb69c87-ecs-service-build-pipeline-artifact-store"
+    },
+    "stages": [
+      {
+        "name": "Source",
+        "actions": [
+          {
+            "name": "Source",
+            "actionTypeId": {
+              "category": "Source",
+              "owner": "AWS",
+              "provider": "CodeStarSourceConnection",
+              "version": "1"
+            },
+            "configuration": {
+              "ConnectionArn": "arn:aws:codestar-connections:eu-west-2:123456789012:connection/0a1b2c3d-4e5f-6789-abcd-ef0123456789",
+              "FullRepositoryId": "example-org/example-app",
+              "BranchName": "main"
+            },
+            "outputArtifacts": [
+              {
+                "name": "source"
+              }
+            ],
+            "inputArtifacts": []
+          }
+        ]
+      },
+      {
+        "name": "Build",
+        "actions": [
+          {
+            "name": "Build",
+            "actionTypeId": {
+              "category": "Build",
+              "owner": "AWS",
+              "provider": "CodeBuild",
+              "version": "1"
+            },
+            "configuration": {
+              "ProjectName": "example-project-example-infra-staging-ecs-service-web"
+            },
+            "inputArtifacts": [
+              {
+                "name": "source"
+              }
+            ],
+            "outputArtifacts": [
+              {
+                "name": "imagedefinitions"
+              },
+              {
+                "name": "appspec"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Deploy-Rolling-Update",
+        "actions": []
+      }
+    ],
+    "version": 1
+  },
+  "metadata": {
+    "pipelineArn": "arn:aws:codepipeline:eu-west-2:123456789012:example-project-example-infra-staging-ecs-service-web",
+    "created": "2026-01-01T00:00:00+00:00",
+    "updated": "2026-01-01T00:00:00+00:00"
+  }
+}

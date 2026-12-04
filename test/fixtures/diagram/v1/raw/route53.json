@@ -1,0 +1,12 @@
+{
+  "HostedZones": [
+    {
+      "Id": "/hostedzone/Z0123456789ABCDEFGHIJ",
+      "Name": "staging.example-infra.dalmatian.example.com.",
+      "Config": {
+        "PrivateZone": false
+      },
+      "ResourceRecordSetCount": 12
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "infrastructure": "example-infra",
+ "environment": "staging",
+ "nodes": [
+  {
+   "id": "ecs_cluster_main",
+   "kind": "ecs_cluster",
+   "label": "cluster \"q\" \\ <b> & more",
+   "detail": "d\nx",
+   "audience": "engineer",
+   "group": null,
+   "attrs": {}
+  },
+  {
+   "id": "ecs_service_web",
+   "kind": "ecs_service",
+   "label": "web \"quoted\" \\ back <tag> & amp",
+   "detail": "line one\nline two",
+   "audience": "client",
+   "group": "ecs_cluster_main",
+   "attrs": {
+    "note": "a \"b\" \\ c"
+   }
+  }
+ ],
+ "edges": []
+}

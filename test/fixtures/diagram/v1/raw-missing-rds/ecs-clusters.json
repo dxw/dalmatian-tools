@@ -1,0 +1,21 @@
+{
+  "clusters": [
+    {
+      "clusterArn": "arn:aws:ecs:eu-west-2:123456789012:cluster/example-infra-staging",
+      "clusterName": "example-infra-staging",
+      "status": "ACTIVE",
+      "registeredContainerInstancesCount": 2,
+      "runningTasksCount": 4,
+      "activeServicesCount": 3
+    },
+    {
+      "clusterArn": "arn:aws:ecs:eu-west-2:123456789012:cluster/example-infra-staging-workers",
+      "clusterName": "example-infra-staging-workers",
+      "status": "ACTIVE",
+      "registeredContainerInstancesCount": 1,
+      "runningTasksCount": 1,
+      "activeServicesCount": 1
+    }
+  ],
+  "failures": []
+}

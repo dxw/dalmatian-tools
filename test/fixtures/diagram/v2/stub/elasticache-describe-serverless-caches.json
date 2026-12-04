@@ -1,0 +1,14 @@
+{
+  "ServerlessCaches": [
+    {
+      "ServerlessCacheName": "example-project-other-infra-staging-sessions",
+      "Status": "available",
+      "Engine": "valkey",
+      "MajorEngineVersion": "8",
+      "SecurityGroupIds": [
+        "sg-0decoy0decoy0decoy"
+      ],
+      "ARN": "arn:aws:elasticache:eu-west-2:123456789012:serverlesscache:example-project-other-infra-staging-sessions"
+    }
+  ]
+}

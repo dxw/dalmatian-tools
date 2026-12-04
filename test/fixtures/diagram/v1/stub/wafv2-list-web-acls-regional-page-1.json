@@ -1,0 +1,12 @@
+{
+  "WebACLs": [
+    {
+      "Name": "decoy-infra-main-waf-staging-main-acl",
+      "Id": "9f8e7d6c-1111-2222-3333-444455556666",
+      "Description": "decoy",
+      "LockToken": "00000000-0000-0000-0000-000000000000",
+      "ARN": "arn:aws:wafv2:eu-west-2:123456789012:regional/webacl/decoy-infra-main-waf-staging-main-acl/9f8e7d6c-1111-2222-3333-444455556666"
+    }
+  ],
+  "NextMarker": "M1"
+}

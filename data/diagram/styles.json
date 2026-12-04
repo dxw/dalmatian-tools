@@ -1,0 +1,198 @@
+{
+  "users": {
+    "dot": {
+      "shape": "oval",
+      "fillcolor": "#E8E8E8"
+    },
+    "drawio": "shape=mxgraph.aws4.users;fillColor=#232F3E;strokeColor=none;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "dns": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#E6D9FF"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_53;fillColor=#8C4FFF;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "waf": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#FBD3D9"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.waf;fillColor=#DD344C;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "cloudfront": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#E6D9FF"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;fillColor=#8C4FFF;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "alb": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#E6D9FF"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.application_load_balancer;fillColor=#8C4FFF;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "alb_internal": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#E6D9FF"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.application_load_balancer;fillColor=#8C4FFF;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "ecs_service": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#FFE0C2"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs;fillColor=#ED7100;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "ecs_capacity": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#FFE0C2"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fillColor=#ED7100;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "scheduled_task": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#FFE0C2"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;fillColor=#ED7100;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "rds": {
+    "dot": {
+      "shape": "cylinder",
+      "fillcolor": "#F5CCF7"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fillColor=#C925D1;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "aurora": {
+    "dot": {
+      "shape": "cylinder",
+      "fillcolor": "#F5CCF7"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.aurora;fillColor=#C925D1;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "elasticache": {
+    "dot": {
+      "shape": "cylinder",
+      "fillcolor": "#F5CCF7"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elasticache;fillColor=#C925D1;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "opensearch": {
+    "dot": {
+      "shape": "cylinder",
+      "fillcolor": "#F5CCF7"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elasticsearch_service;fillColor=#C925D1;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "s3": {
+    "dot": {
+      "shape": "folder",
+      "fillcolor": "#E3EFC8"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;fillColor=#7AA116;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "efs": {
+    "dot": {
+      "shape": "folder",
+      "fillcolor": "#E3EFC8"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_file_system;fillColor=#7AA116;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "cognito": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#FBD3D9"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cognito;fillColor=#DD344C;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "nat": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#E6D9FF"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.nat_gateway;fillColor=#8C4FFF;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "pipeline": {
+    "dot": {
+      "shape": "component",
+      "fillcolor": "#F5CCF7"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.codepipeline;fillColor=#C925D1;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "repository": {
+    "dot": {
+      "shape": "folder",
+      "fillcolor": "#E8E8E8"
+    },
+    "drawio": "shape=mxgraph.aws4.git_repository;fillColor=#232F3E;strokeColor=none;fontColor=#232F3E;dashed=0;outlineConnect=0;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "codebuild": {
+    "dot": {
+      "shape": "component",
+      "fillcolor": "#F5CCF7"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.codebuild;fillColor=#C925D1;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "ecr": {
+    "dot": {
+      "shape": "component",
+      "fillcolor": "#FFE0C2"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecr;fillColor=#ED7100;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "lambda": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#FFE0C2"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fillColor=#ED7100;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "bastion": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#FFE0C2"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fillColor=#ED7100;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "utilities_cluster": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#FFE0C2"
+    },
+    "drawio": "shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs;fillColor=#ED7100;strokeColor=#ffffff;fontColor=#232F3E;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;html=1;"
+  },
+  "external": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#E8E8E8"
+    },
+    "drawio": "rounded=1;whiteSpace=wrap;fillColor=#E8E8E8;strokeColor=#232F3E;fontColor=#232F3E;align=center;verticalAlign=middle;html=1;"
+  },
+  "vpc": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#F2F7FC"
+    },
+    "drawio": "shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#8C4FFF;fillColor=none;fontColor=#AAB7B8;container=1;collapsible=0;recursiveResize=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;"
+  },
+  "subnet_tier": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#E9F3E6"
+    },
+    "drawio": "shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#7AA116;fillColor=none;fontColor=#248814;container=1;collapsible=0;recursiveResize=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;"
+  },
+  "ecs_cluster": {
+    "dot": {
+      "shape": "box",
+      "fillcolor": "#FFF4E8"
+    },
+    "drawio": "shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_ec2_instance_contents;strokeColor=#ED7100;fillColor=none;fontColor=#ED7100;container=1;collapsible=0;recursiveResize=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=30;"
+  }
+}

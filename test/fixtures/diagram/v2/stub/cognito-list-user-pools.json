@@ -1,0 +1,18 @@
+{
+  "UserPools": [
+    {
+      "Id": "eu-west-2_AbCdEf123",
+      "Name": "example-project-example-infra-staging-main",
+      "LambdaConfig": {},
+      "LastModifiedDate": "2026-01-01T00:00:00+00:00",
+      "CreationDate": "2026-01-01T00:00:00+00:00"
+    },
+    {
+      "Id": "eu-west-2_Decoy0001",
+      "Name": "example-project-other-infra-staging-main",
+      "LambdaConfig": {},
+      "LastModifiedDate": "2026-01-01T00:00:00+00:00",
+      "CreationDate": "2026-01-01T00:00:00+00:00"
+    }
+  ]
+}

@@ -53,10 +53,10 @@ jobs:
           yq --version
       # GNU parallel is what `bats --jobs` runs test files through; without it
       # ./test.sh falls back to a serial run, which takes several times longer
-      - name: Install GNU parallel
+      - name: Install GNU parallel, Graphviz and xmllint
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends parallel
+          sudo apt-get install -y -qq --no-install-recommends parallel graphviz libxml2-utils
       # `./test.sh bats` rather than a bare `bats`, so the job picks up the same
       # --jobs flags developers get, with one place to change them. Not plain
       # ./test.sh: the lint job already runs shellcheck, and running it twice

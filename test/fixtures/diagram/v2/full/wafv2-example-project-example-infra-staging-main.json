@@ -1,0 +1,42 @@
+{
+  "WebACL": {
+    "Name": "example-project-example-infra-staging-main",
+    "Id": "11111111-2222-3333-4444-555555555555",
+    "ARN": "arn:aws:wafv2:us-east-1:123456789012:global/webacl/example-project-example-infra-staging-main/11111111-2222-3333-4444-555555555555",
+    "DefaultAction": {
+      "Allow": {}
+    },
+    "Description": "",
+    "Rules": [
+      {
+        "Name": "RateLimit",
+        "Priority": 100,
+        "Statement": {
+          "RateBasedStatement": {
+            "Limit": 1000,
+            "EvaluationWindowSec": 300,
+            "AggregateKeyType": "IP"
+          }
+        },
+        "Action": {
+          "Block": {}
+        },
+        "VisibilityConfig": {
+          "SampledRequestsEnabled": true,
+          "CloudWatchMetricsEnabled": true,
+          "MetricName": "RateLimit"
+        }
+      }
+    ],
+    "VisibilityConfig": {
+      "SampledRequestsEnabled": true,
+      "CloudWatchMetricsEnabled": true,
+      "MetricName": "example-project-example-infra-staging-main"
+    },
+    "Capacity": 2,
+    "ManagedByFirewallManager": false,
+    "LabelNamespace": "awswaf:123456789012:webacl:example-project-example-infra-staging-main:",
+    "RetrofittedByFirewallManager": false
+  },
+  "LockToken": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+}

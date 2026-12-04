@@ -1,0 +1,52 @@
+{
+  "pipeline": {
+    "name": "example-infra-api-staging-build-and-deploy",
+    "roleArn": "arn:aws:iam::123456789012:role/example-infra-api-staging-codepipeline",
+    "artifactStore": {
+      "type": "S3",
+      "location": "example-infra-api-staging-artifacts"
+    },
+    "stages": [
+      {
+        "name": "Source",
+        "actions": [
+          {
+            "name": "Source",
+            "actionTypeId": {
+              "category": "Source",
+              "owner": "ThirdParty",
+              "provider": "GitHub",
+              "version": "1"
+            },
+            "configuration": {
+              "Owner": "example-org",
+              "Repo": "example-app",
+              "Branch": "develop",
+              "OAuthToken": "****"
+            },
+            "outputArtifacts": [
+              {
+                "name": "source"
+              }
+            ],
+            "inputArtifacts": []
+          }
+        ]
+      },
+      {
+        "name": "Build",
+        "actions": []
+      },
+      {
+        "name": "Deploy",
+        "actions": []
+      }
+    ],
+    "version": 3
+  },
+  "metadata": {
+    "pipelineArn": "arn:aws:codepipeline:eu-west-2:123456789012:example-infra-api-staging-build-and-deploy",
+    "created": "2026-01-01T00:00:00+00:00",
+    "updated": "2026-01-01T00:00:00+00:00"
+  }
+}

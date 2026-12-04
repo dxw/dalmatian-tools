@@ -1,0 +1,76 @@
+{
+  "Subnets": [
+    {
+      "SubnetId": "subnet-0011111111111111",
+      "VpcId": "vpc-0a1b2c3d4e5f60718",
+      "AvailabilityZone": "eu-west-2a",
+      "CidrBlock": "10.0.128.0/24",
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "example-infra-ecs-staging-ecs-private-0-eu-west-2a"
+        }
+      ]
+    },
+    {
+      "SubnetId": "subnet-0111111111111111",
+      "VpcId": "vpc-0a1b2c3d4e5f60718",
+      "AvailabilityZone": "eu-west-2b",
+      "CidrBlock": "10.0.129.0/24",
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "example-infra-ecs-staging-ecs-private-1-eu-west-2b"
+        }
+      ]
+    },
+    {
+      "SubnetId": "subnet-0211111111111111",
+      "VpcId": "vpc-0a1b2c3d4e5f60718",
+      "AvailabilityZone": "eu-west-2c",
+      "CidrBlock": "10.0.130.0/24",
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "example-infra-ecs-staging-extra-private-0-eu-west-2c"
+        }
+      ]
+    },
+    {
+      "SubnetId": "subnet-0311111111111111",
+      "VpcId": "vpc-0a1b2c3d4e5f60718",
+      "AvailabilityZone": "eu-west-2a",
+      "CidrBlock": "10.0.0.0/24",
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "example-infra-ecs-staging-ecs-public-0-eu-west-2a"
+        }
+      ]
+    },
+    {
+      "SubnetId": "subnet-0411111111111111",
+      "VpcId": "vpc-0a1b2c3d4e5f60718",
+      "AvailabilityZone": "eu-west-2b",
+      "CidrBlock": "10.0.1.0/24",
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "example-infra-ecs-staging-ecs-public-1-eu-west-2b"
+        }
+      ]
+    },
+    {
+      "SubnetId": "subnet-0911111111111111",
+      "VpcId": "vpc-0a1b2c3d4e5f60718",
+      "AvailabilityZone": "eu-west-2a",
+      "CidrBlock": "10.0.200.0/24",
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "hand-made"
+        }
+      ]
+    }
+  ]
+}

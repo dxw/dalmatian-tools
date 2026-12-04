@@ -1,0 +1,14 @@
+{"infrastructure":"example-infra","environment":"staging",
+ "nodes":[
+  {"id":"ecs_cluster_main","kind":"ecs_cluster","label":"ECS cluster","detail":"","audience":"engineer","group":null,"attrs":{}},
+  {"id":"ecs_service_web","kind":"ecs_service","label":"web","detail":"","audience":"client","group":"ecs_cluster_main","attrs":{}},
+  {"id":"alb_main","kind":"alb","label":"Load balancer","detail":"","audience":"client","group":null,"attrs":{}},
+  {"id":"rds_main","kind":"rds","label":"Database","detail":"","audience":"client","group":null,"attrs":{}},
+  {"id":"mystery_thing","kind":null,"label":"No kind","detail":"","audience":"client","group":null,"attrs":{}}
+ ],
+ "edges":[
+  {"from":"alb_main","to":"ecs_service_web","label":"say \"hi\"","audience":"client"},
+  {"from":"ecs_cluster_main","to":"rds_main","label":"","audience":"client"},
+  {"from":"alb_main","to":"ecs_cluster_main","label":"","audience":"client"},
+  {"from":"alb_main","to":"missing_node","label":"","audience":"client"}
+ ]}

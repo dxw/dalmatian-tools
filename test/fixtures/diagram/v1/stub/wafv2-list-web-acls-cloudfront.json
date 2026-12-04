@@ -1,0 +1,18 @@
+{
+  "WebACLs": [
+    {
+      "Name": "decoy-infra-staging-cf-web-acl",
+      "Id": "9f8e7d6c-1111-2222-3333-444455556666",
+      "Description": "decoy",
+      "LockToken": "00000000-0000-0000-0000-000000000000",
+      "ARN": "arn:aws:wafv2:us-east-1:123456789012:global/webacl/decoy-infra-staging-cf-web-acl/9f8e7d6c-1111-2222-3333-444455556666"
+    },
+    {
+      "Name": "example-infra-staging-cf-web-acl",
+      "Id": "0a1b2c3d-1111-2222-3333-444455556666",
+      "Description": "WAF for example-infra-staging CloudFront distributions",
+      "LockToken": "00000000-0000-0000-0000-000000000000",
+      "ARN": "arn:aws:wafv2:us-east-1:123456789012:global/webacl/example-infra-staging-cf-web-acl/0a1b2c3d-1111-2222-3333-444455556666"
+    }
+  ]
+}
