@@ -100,7 +100,7 @@ do
     TERRAFORM_RESOURCES=$("$APP_ROOT/bin/dalmatian" terraform-dependencies run-terraform-command -a -c "terraform state list" -q)
     if [ "$NON_INTERACTIVE_MODE" == "0" ]
     then
-      if echo "$TERRAFORM_RESOURCES" | grep -q "aws_lambda_function.delete_default_resources\[0\]"
+      if grep -q "aws_lambda_function.delete_default_resources\[0\]" <<< "$TERRAFORM_RESOURCES"
       then
         if [ "$ENABLE_DELETE" -eq 1 ]
         then

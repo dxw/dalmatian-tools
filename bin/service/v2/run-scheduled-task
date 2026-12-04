@@ -65,7 +65,7 @@ fi
 
 if [ -n "$TASK_NAME" ]
 then
-  if ! echo "$RULE_NAMES" | grep -Fxq "$TASK_NAME"
+  if ! grep -Fxq "$TASK_NAME" <<< "$RULE_NAMES"
   then
     err "Scheduled task '$TASK_NAME' not found. Available scheduled tasks:"
     echo "$RULE_NAMES" 1>&2

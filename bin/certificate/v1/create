@@ -77,7 +77,7 @@ function print_cert() {
   exit 0
 }
 
-while echo "$DNS" | grep -q "null"
+while grep -q "null" <<< "$DNS"
 do
   echo "Waiting for AWS API to become consistent. This may take more than one attempt..."
   sleep 2
