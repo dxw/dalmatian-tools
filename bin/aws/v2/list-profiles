@@ -4,6 +4,8 @@
 set -e
 set -o pipefail
 
+workspaces="$("$APP_ROOT/bin/dalmatian" terraform-dependencies run-terraform-command -c "workspace list" -a -q)" || exit $?
+
 while IFS='' read -r workspace
 do
   workspace=${workspace/\*/ }
@@ -17,4 +19,4 @@ do
     SSO_CONFIG_ACCOUNT_NAME="$(echo "$workspace" | cut -d"-" -f5-)"
     echo "$SSO_CONFIG_ACCOUNT_NAME"
   fi
-done < <("$APP_ROOT/bin/dalmatian" terraform-dependencies run-terraform-command -c "workspace list" -a -q)
+done <<< "$workspaces"
