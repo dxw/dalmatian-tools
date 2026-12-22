@@ -171,4 +171,4 @@ dalmatian deploy infrastructure -w 210987654321-eu-west-2-client-prod-myapp-prod
 ### Exit states
 
 - `0` — Plan/apply/show succeeded, `-l` listed infrastructures, or user declined workspace-creation or wildcard-deploy prompt.
-- Non-zero — Invalid flags/`-h` (`1`), non-lowercase `-i` or `-e` (`1`), non-existent `-w` workspace (`1`), or Terraform failure (Terraform's own exit code).
+- Non-zero — Invalid flags/`-h` (`1`), non-lowercase `-i` or `-e` (`1`), non-existent `-w` workspace (`1`), or Terraform failure, including a failed workspace listing (Terraform's own exit code).

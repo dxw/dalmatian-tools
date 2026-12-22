@@ -119,6 +119,11 @@ then
   log_info -l "Plan will be written to $PLAN_FILENAME" -q "$QUIET_MODE"
 fi
 
+# Read the list into a variable rather than a process substitution, whose exit
+# status set -e cannot see: a failed listing must stop the run, not look like a
+# workspace that does not exist
+WORKSPACE_LIST="$("$APP_ROOT/bin/dalmatian" terraform-dependencies run-terraform-command -c "workspace list" -i -q)"
+
 WORKSPACE_EXISTS=0
 while IFS='' read -r workspace
 do
@@ -132,7 +137,7 @@ do
   then
     WORKSPACE_EXISTS=1
   fi
-done < <("$APP_ROOT/bin/dalmatian" terraform-dependencies run-terraform-command -c "workspace list" -i -q)
+done <<< "$WORKSPACE_LIST"
 
 if [ -n "$WORKSPACE_NAME" ]
 then
@@ -196,6 +201,9 @@ then
   exit 0
 fi
 
+# Listed again to include a workspace created above
+WORKSPACE_LIST="$("$APP_ROOT/bin/dalmatian" terraform-dependencies run-terraform-command -c "workspace list" -i -q)"
+
 while IFS='' read -r workspace <&9
 do
   workspace=${workspace/\*/ }
@@ -217,4 +225,4 @@ do
     STRING_OPTIONS="${OPTIONS[*]}"
     "$APP_ROOT/bin/dalmatian" terraform-dependencies run-terraform-command -c "$STRING_OPTIONS" -i -q
   fi
-done 9< <("$APP_ROOT/bin/dalmatian" terraform-dependencies run-terraform-command -c "workspace list" -i -q)
+done 9<<< "$WORKSPACE_LIST"
