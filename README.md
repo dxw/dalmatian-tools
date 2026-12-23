@@ -5,6 +5,7 @@
 A collection of administration tools you can use to interact with dxw's Dalmatian hosting platform.
 
 ## Table of Contents
+
 1. [Installation](./docs/installation.md)
 1. [Usage](./docs/usage.md)
 1. [Shell integration](./docs/shell-integration.md)

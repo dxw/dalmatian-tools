@@ -26,9 +26,9 @@ dalmatian ecs ec2-access -i <infrastructure> -e <environment> [OPTIONS]
 - `-l` — List available EC2 instance IDs for the cluster and exit.
 - `-I <instance_id>` — Specific EC2 instance ID (pass `-I ''` to pick interactively).
 - `-c` — Choose the instance interactively (only prompts if more than one is found).
+- `-h` — Show help.
 
 Without `-I` or `-c`, connects to the first instance listed for the cluster without prompting.
-- `-h` — Show help.
 
 ### Under the hood
 
