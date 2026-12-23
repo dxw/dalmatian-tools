@@ -1,4 +1,4 @@
-## Installation
+# Installation
 
 1. Clone this repository locally
 
@@ -69,7 +69,7 @@
    dalmatian login
    ```
 
-### Deprecated v1 Fallback: IAM User Access Key & MFA
+## Deprecated v1 Fallback: IAM User Access Key & MFA
 
 > [!WARNING]
 > Configuring v1 with long-lived IAM User access keys and an MFA secret is **deprecated**. Use AWS SSO (`dalmatian version -v 2 && dalmatian setup`) unless you are maintaining legacy v1 access without SSO.
@@ -78,4 +78,4 @@ If SSO is not configured when you run `dalmatian login` in v1 mode, it will prom
 
 You can find your AWS Access Key and Secret Key in the AWS console by heading to the [IAM users list](https://console.aws.amazon.com/iamv2/home#/users), choosing your `dalmatian-user-admin`, and selecting the "Security credentials" tab. You will need to create a new Access Key. *Do not close this dialog* until you have successfully logged in, as this is the only time you can view your Secret Key.
 
-When prompted for your MFA secret, this is _not_ the six numbers from 2FA. Instead, you will need the base32 secret key used to generate them (see the [FAQ](./faq.md#why-am-i-seeing-oathtool-base32-decoding-failed-base32-string-is-invalid)).
+When prompted for your MFA secret, this is *not* the six numbers from 2FA. Instead, you will need the base32 secret key used to generate them (see the [FAQ](./faq.md#why-am-i-seeing-oathtool-base32-decoding-failed-base32-string-is-invalid)).

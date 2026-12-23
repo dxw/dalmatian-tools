@@ -1,6 +1,6 @@
-## Shell completion
+# Shell completion
 
-**Bash (/bin/bash)**
+## Bash (/bin/bash)
 
 Add the full path to the `support/bash-completion.sh` script to your `~/.bashrc` file
 
@@ -12,7 +12,7 @@ eg:
 source /path/to/dalmatian-tools/support/bash-completion.sh
 ```
 
-**Zsh (/bin/zsh)**
+## Zsh (/bin/zsh)
 
 Add the full path to the `support/zsh-completion.sh` script to your `~/.zshrc` file
 
@@ -26,7 +26,7 @@ autoload -Uz +X bashcompinit && bashcompinit
 source /path/to/dalmatian-tools/support/zsh-completion.sh
 ```
 
-### What is completed
+## What is completed
 
 Subcommands, commands and each command's flags, for whichever version
 `dalmatian version` has selected. After a flag that takes a value, completion

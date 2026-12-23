@@ -247,7 +247,7 @@ dalmatian terraform-dependencies run-terraform-command -c "<command>" (-a | -i) 
 
 ### Required options
 
-- `-c <command>` — Quoted Terraform command to run (leading `terraform ` is optional).
+- `-c <command>` — Quoted Terraform command to run (the `terraform` prefix is optional).
 - `-a` or `-i` — Target `account-bootstrap` (`-a`) or `infrastructure` (`-i`).
 
 ### Optional options
