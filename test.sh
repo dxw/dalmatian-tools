@@ -10,10 +10,11 @@ if [ "${BASH_VERSINFO[0]}" -lt 4 ]; then
 fi
 
 usage() {
-  echo "Usage: $(basename "$0") [lint|bats|<bats arguments>]" 1>&2
-  echo "  (no arguments)  - run shellcheck, then the bats suite"
+  echo "Usage: $(basename "$0") [lint|bats|docs|<bats arguments>]" 1>&2
+  echo "  (no arguments)  - run shellcheck, the bats suite, and docs checks"
   echo "  lint            - run shellcheck only"
   echo "  bats            - run the bats suite only"
+  echo "  docs            - run Markdown lint, offline links, and docs contracts"
   echo "  <path>          - passed straight to bats, eg. test/lib/logging.bats"
   exit 1
 }
@@ -64,16 +65,26 @@ run_bats() {
   bats "${jobs[@]}" --recursive test
 }
 
+run_docs() {
+  markdownlint-cli2 README.md 'docs/**/*.md'
+  lychee --offline --include-fragments README.md 'docs/**/*.md'
+  python3 ./test/check_docs.py
+}
+
 case "${1-}" in
   "")
     run_lint
     run_bats
+    run_docs
     ;;
   lint)
     run_lint
     ;;
   bats)
     run_bats
+    ;;
+  docs)
+    run_docs
     ;;
   -h)
     usage
