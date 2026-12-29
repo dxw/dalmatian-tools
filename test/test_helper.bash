@@ -424,6 +424,49 @@ run_command() {
     ' bash "$app_root" "$DALMATIAN_ROOT" "$script" "$@"
 }
 
+# run_command with a terminal on stdin, for commands that only prompt when there
+# is one. $1 is what to type. stdout and stderr both arrive through the
+# terminal, so `run --separate-stderr` cannot tell them apart. The terminal is
+# wide because readline truncates a prompt that does not fit when TERM is dumb,
+# as it is in CI.
+#
+# A command still running after RUN_COMMAND_TTY_TIMEOUT seconds (30 by default)
+# is killed and 124 returned, so a prompt the test did not expect fails it
+# rather than hanging the suite.
+run_command_tty() {
+  local input=$1
+  shift
+
+  export -f run_command
+  python3 -c '
+import os, pty, select, signal, sys, time
+timeout, text, *args = sys.argv[1:]
+pid, fd = pty.fork()
+if pid == 0:
+    os.execvp("bash", ["bash", "-c", "stty cols 500; run_command \"$@\"", "bash", *args])
+deadline = time.monotonic() + float(timeout)
+sent = False
+while True:
+    if not select.select([fd], [], [], max(0, deadline - time.monotonic()))[0]:
+        os.killpg(pid, signal.SIGKILL)
+        os.waitpid(pid, 0)
+        sys.stdout.flush()
+        sys.exit(124)
+    try:
+        data = os.read(fd, 1024)
+    except OSError:  # how Linux reports that the child has gone
+        break
+    if not data:
+        break
+    sys.stdout.buffer.write(data)
+    if not sent:
+        sent = True
+        os.write(fd, text.encode())
+sys.stdout.flush()
+sys.exit(os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]))
+' "${RUN_COMMAND_TTY_TIMEOUT:-30}" "$input" "$@" < /dev/null
+}
+
 # Make a command's re-entrant "$APP_ROOT/bin/dalmatian" calls hit a stub.
 #
 # Distinct from stub_dalmatian, which repoints APP_ROOT for a *function* under
