@@ -199,6 +199,53 @@ use_v1_config() {
   assert_candidates "prod staging"
 }
 
+@test "v2 accounts come from the account tfvars" {
+  local command
+  use_tfvars_cache
+
+  for command in "deploy infrastructure" "deploy account-bootstrap" \
+    "deploy delete-default-resources" "terraform-dependencies set-tfvars"
+  do
+    # shellcheck disable=SC2086
+    complete_line dalmatian $command -a ""
+    assert_candidates "123456789012-eu-west-2-stats-user 210987654321-eu-west-2-stats"
+  done
+}
+
+@test "v2 workspaces come from the infrastructure tfvars" {
+  use_tfvars_cache
+  complete_line dalmatian deploy infrastructure -w "1"
+  assert_candidates "123456789012-eu-west-2-stats-user-net-prod 123456789012-eu-west-2-stats-user-net-staging"
+
+  complete_line dalmatian terraform-dependencies view-tfvars -i "2"
+  assert_candidates "210987654321-eu-west-2-stats-net-sun-prod"
+}
+
+@test "v2 workspaces do not need their account's tfvars" {
+  use_tfvars_cache
+  rm "$CONFIG_INSTALLATION_DIR/.cache/tfvars/100-210987654321-eu-west-2-stats.tfvars"
+  complete_line dalmatian deploy infrastructure -w "2"
+  assert_candidates "210987654321-eu-west-2-stats-net-sun-prod"
+}
+
+@test "v2 workspaces are narrowed to the account on the line" {
+  use_tfvars_cache
+  complete_line dalmatian deploy infrastructure -a 210987654321-eu-west-2-stats -w ""
+  assert_candidates "210987654321-eu-west-2-stats-net-sun-prod"
+}
+
+@test "v2 infrastructures and environments are narrowed to the account on the line" {
+  use_tfvars_cache
+  complete_line dalmatian deploy infrastructure -a 210987654321-eu-west-2-stats -i ""
+  assert_candidates "net-sun"
+
+  complete_line dalmatian deploy infrastructure -a 210987654321-eu-west-2-stats -e ""
+  assert_candidates "prod"
+
+  complete_line dalmatian deploy infrastructure -i net -e ""
+  assert_candidates "prod staging"
+}
+
 @test "v2 services are the keys of the ECS services map" {
   use_tfvars_cache
   complete_line dalmatian service logs -i net -e staging -s ""

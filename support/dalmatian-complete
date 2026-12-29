@@ -43,6 +43,7 @@ CWORD="${1-}"
 shift
 WORDS=( "$@" )
 CUR="${WORDS[CWORD]-}"
+ACCOUNT=""
 INFRASTRUCTURE=""
 ENVIRONMENT=""
 
@@ -105,8 +106,26 @@ tfvars_dir() {
   fi
 }
 
+# The account workspaces, from the 100-<account workspace> tfvars files
+v2_accounts() {
+  local dir file name
+
+  dir="$(tfvars_dir)"
+  if [[ -z "$dir" || ! -d "$dir" ]]
+  then
+    return 0
+  fi
+
+  for file in "$dir"/100-*.tfvars
+  do
+    [ -f "$file" ] || continue
+    name="$(basename "$file" .tfvars)"
+    echo "${name#100-}"
+  done
+}
+
 # Print "<infrastructure> <environment> <file>" for each infrastructure tfvars
-# file in the cache.
+# file in the cache, limited to the account on the line when -a has been given.
 #
 # Those are named 200-<account workspace>-<infrastructure>-<environment>, and
 # the account workspace and infrastructure can both contain dashes, so the
@@ -123,12 +142,13 @@ v2_infrastructures() {
     return 0
   fi
 
-  for file in "$dir"/100-*.tfvars
+  while read -r account
   do
-    [ -f "$file" ] || continue
-    name="$(basename "$file" .tfvars)"
-    accounts+=( "${name#100-}" )
-  done
+    if [[ -z "$ACCOUNT" || "$account" == "$ACCOUNT" ]]
+    then
+      accounts+=( "$account" )
+    fi
+  done < <(v2_accounts)
 
   for file in "$dir"/200-*.tfvars
   do
@@ -143,6 +163,30 @@ v2_infrastructures() {
         echo "${rest%-*} ${rest##*-} $file"
       fi
     done
+  done
+}
+
+# The infrastructure workspaces, from the 200-<workspace> tfvars files, limited
+# to the account on the line when -a has been given. The name is used whole, so
+# unlike v2_infrastructures this doesn't need the account's own tfvars file.
+v2_workspaces() {
+  local dir file name
+
+  dir="$(tfvars_dir)"
+  if [[ -z "$dir" || ! -d "$dir" ]]
+  then
+    return 0
+  fi
+
+  for file in "$dir"/200-*.tfvars
+  do
+    [ -f "$file" ] || continue
+    name="$(basename "$file" .tfvars)"
+    name="${name#200-}"
+    if [[ -z "$ACCOUNT" || "$name" == "$ACCOUNT-"* ]]
+    then
+      echo "$name"
+    fi
   done
 }
 
@@ -215,7 +259,9 @@ value_kind() {
 
   case "$subcommand:$placeholder" in
     *:infrastructure|*:infrastructure_name) echo infrastructure ;;
-    *:environment) echo environment ;;
+    *:environment|*:environment_name) echo environment ;;
+    *:dalmatian_account|*:dalmatian-account) echo account ;;
+    deploy:workspace_name|terraform-dependencies:infrastructure_account) echo workspace ;;
     *:service|*:service_name) echo service ;;
     aurora:rds_name|aurora:aurora_name) echo aurora ;;
     *:rds_name) echo rds ;;
@@ -230,6 +276,8 @@ values() {
   if [ "$VERSION" == "v2" ]
   then
     case "$kind" in
+      account) v2_accounts ;;
+      workspace) v2_workspaces ;;
       infrastructure) v2_infrastructures | cut -d' ' -f1 ;;
       environment)
         v2_infrastructures | while read -r infrastructure environment _
@@ -298,6 +346,7 @@ complete_options() {
     fi
   done < <(grep -o -E -- '-[A-Za-z][[:space:]]+<[^>]+>' "$script")
 
+  ACCOUNT=""
   INFRASTRUCTURE=""
   ENVIRONMENT=""
   for (( i = first; i < CWORD; i++ ))
@@ -306,6 +355,7 @@ complete_options() {
     if [ -n "$expecting" ]
     then
       case "$(value_kind "$subcommand" "${placeholder[$expecting]-}")" in
+        account) ACCOUNT="$word" ;;
         infrastructure) INFRASTRUCTURE="$word" ;;
         environment) ENVIRONMENT="$word" ;;
       esac

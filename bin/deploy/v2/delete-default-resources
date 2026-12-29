@@ -8,7 +8,7 @@ usage() {
   echo "Usage: $(basename "$0") [OPTIONS]" 1>&2
   echo "  -h                     - help"
   echo "  -l                     - List accounts (shortcut to \`deploy list-accounts\`)"
-  echo "  -a <dalmatian-account> - Dalmatian account name (Optional - By default all accounts will be cycled through)"
+  echo "  -a <dalmatian-account> - Dalmatian account name (Optional - Prompts to select one, or all, if not given)"
   exit 1
 }
 
@@ -35,6 +35,23 @@ if [ "$LIST_ACCOUNTS" == "1" ]
 then
   "$APP_ROOT/bin/dalmatian" deploy list-accounts
   exit 0
+fi
+
+# Read the list into a variable rather than a process substitution, whose exit
+# status set -e cannot see: a failed listing must stop the run, not look like a
+# workspace that does not exist
+WORKSPACE_LIST="$("$APP_ROOT/bin/dalmatian" terraform-dependencies run-terraform-command -c "workspace list" -a -q)"
+
+if [[ -z "$DALMATIAN_ACCOUNT" && -t 0 ]]
+then
+  DALMATIAN_ACCOUNT="$(pick_workspace "$WORKSPACE_LIST" "Select an account")"
+  if [ "$DALMATIAN_ACCOUNT" == "all" ]
+  then
+    DALMATIAN_ACCOUNT=""
+  elif ! yes_no "Delete the default resources in $DALMATIAN_ACCOUNT? [y/n]" "n"
+  then
+    exit 0
+  fi
 fi
 
 if [ -z "$DALMATIAN_ACCOUNT" ]
@@ -67,7 +84,7 @@ do
       --qualifier "\$LATEST" \
       "$LAMBDA_OUTPUT_PATH"
   fi
-done 9< <("$APP_ROOT/bin/dalmatian" terraform-dependencies run-terraform-command -c "workspace list" -a -q)
+done 9<<< "$WORKSPACE_LIST"
 
 if [ "$WORKSPACE_EXISTS" == "0" ]
 then
