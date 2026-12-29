@@ -14,6 +14,7 @@ dalmatian version -v 2   # switch to v2 (current)
 ```
 
 > [!TIP]
+>
 > 1. List all available v1 commands when v1 is active with `dalmatian -l`.
 > 2. Add `-h` to any command (`dalmatian <subcommand> <command> -h`) to inspect its exact options.
 

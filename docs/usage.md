@@ -63,22 +63,27 @@ Every command in the reference is classified using one of four safety levels, sc
 ## 5. Command Reference by Subcommand
 
 ### Configuration & Lifecycle
+
 - **[Top-level configure commands](./usage/configure.md)** — `setup`, `installation`, `version`, `update`
 
 ### AWS & Accounts
+
 - **[`dalmatian aws`](./usage/aws.md)** — `login`, `account-init`, `add-user`, `remove-user`, `list-users`, `list-profiles`, `generate-config`, `put-secret`, `exec`, `run-command`
 - **[`dalmatian deploy`](./usage/deploy.md)** — `list-accounts`, `account-bootstrap`, `delete-default-resources`, `infrastructure`, `list-infrastructures`
 - **[`dalmatian terraform-dependencies`](./usage/terraform-dependencies.md)** — `initialise`, `clone`, `get-tfvars`, `view-tfvars`, `set-tfvars`, `set-global-tfvars`, `clean-tfvars-cache`, `create-import-file`, `link-import-file`, `run-terraform-command`
 
 ### Compute & Services
+
 - **[`dalmatian service`](./usage/service.md)** — `list-services`, `deploy`, `logs`, `container-access`, `get-environment-variables`, `set-environment-variables`, `run-scheduled-task`
 - **[`dalmatian ec2`](./usage/ec2.md)** — `shell`, `access`, `port-forward`
 - **[`dalmatian ecs`](./usage/ecs.md)** — `ec2-access`, `list-deployments`
 
 ### Databases
+
 - **[`dalmatian rds`](./usage/rds.md)** — `shell`, `run-command`, `get-root-password`, `create-database`, `remove-database`, `create-user`, `update-user`, `remove-user`, `count-sql-backups`, `download-sql-backup`
 
 ### Edge, Storage, Identity & Auditing
+
 - **[`dalmatian cloudfront`](./usage/cloudfront.md)** — `clear-cache`, `logs`
 - **[`dalmatian waf`](./usage/waf.md)** — `list-rate-limited-ips`
 - **[`dalmatian s3`](./usage/s3.md)** — `list-bucket-properties`, `empty-and-delete-bucket`

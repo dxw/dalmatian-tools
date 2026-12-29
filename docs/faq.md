@@ -1,6 +1,6 @@
-## FAQ
+# FAQ
 
-### Why am I seeing "oathtool: base32 decoding failed: Base32 string is invalid"
+## Why am I seeing "oathtool: base32 decoding failed: Base32 string is invalid"
 
 Probably you've entered your 6 digit MFA code rather than the underlying MFA
 secret which is a long alphanumeric string. This secret is available:
