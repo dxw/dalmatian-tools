@@ -32,6 +32,9 @@ Subcommands, commands and each command's flags, for whichever version
 `dalmatian version` has selected. After a flag that takes a value, completion
 offers values it can find locally, without calling AWS:
 
+- accounts and workspaces, for the v2 `deploy` commands and
+  `terraform-dependencies set-tfvars` and `view-tfvars`, and accounts for
+  `cloudtrail query`, from the selected installation's tfvars cache
 - infrastructures, environments, services and RDS names: under v2 from the
   selected installation's tfvars cache (`dalmatian terraform-dependencies
   get-tfvars` refreshes it); under v1 from the `dalmatian.yml` given by
