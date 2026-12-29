@@ -307,6 +307,12 @@ then
   export TERRAFORM_PROJECT_ACCOUNT_BOOTSTRAP_VERSION
   export TERRAFORM_PROJECT_INFRASTRUCTURE_VERSION
 
+  # tfenv otherwise picks the version from the shell's working directory, and
+  # cannot see Terraform's -chdir. An inherited value is replaced: it may be for
+  # another project, or from before `dalmatian update` changed the pin
+  TFENV_TERRAFORM_VERSION="$(< "$APP_ROOT/.terraform-version")"
+  export TFENV_TERRAFORM_VERSION
+
   export AWS_CONFIG_FILE="$CONFIG_AWS_SSO_FILE"
   export AWS_PROFILE="dalmatian-main"
 

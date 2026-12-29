@@ -239,6 +239,8 @@ dalmatian terraform-dependencies link-import-file [-a <account_bootstrap_import_
 
 Executes an arbitrary Terraform command inside either the `account-bootstrap` or `infrastructure` working directory, automatically injecting backend config on `init` and tfvars on `plan`/`apply`/`console`/`import`.
 
+Every v2 command runs the Terraform version pinned in the dalmatian-tools `.terraform-version`, whatever directory it is run from. This is done by setting `TFENV_TERRAFORM_VERSION`, so any value already in your environment is replaced.
+
 ### Syntax
 
 ```bash

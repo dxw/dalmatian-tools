@@ -333,6 +333,7 @@ use_test_app_root() {
   ln -sfn "$DALMATIAN_ROOT/bin/configure-commands" "$SANDBOX/app/bin/configure-commands"
   ln -sfn "$DALMATIAN_ROOT/bin/aws" "$SANDBOX/app/bin/aws"
   ln -sfn "$DALMATIAN_ROOT/terraform-project-versions.json" "$SANDBOX/app/terraform-project-versions.json"
+  ln -sfn "$DALMATIAN_ROOT/.terraform-version" "$SANDBOX/app/.terraform-version"
   cp "$DALMATIAN_ROOT/bin/dalmatian" "$SANDBOX/app/bin/dalmatian"
 
   for probe in "$SANDBOX/app/bin/probe/v1/echo-args" \
