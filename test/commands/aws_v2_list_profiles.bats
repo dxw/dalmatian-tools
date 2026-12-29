@@ -58,13 +58,11 @@ WORKSPACES
   assert_stub_called_with "terraform-dependencies run-terraform-command -c workspace list -a -q"
 }
 
-@test "list-profiles prints nothing and still exits 0 when the CLI call fails" {
-  # The workspace list is read through \`< <(...)\` process substitution, so
-  # a non-zero exit from the dalmatian call is invisible to \`set -e\` here:
-  # the loop simply sees no lines and the script exits 0 regardless.
-  stub_exit dalmatian-terraform_dependencies-run_terraform_command 1
+@test "list-profiles propagates a failed workspace query" {
+  stub_response dalmatian-terraform_dependencies-run_terraform_command "  dalmatian-aws-account-000-partial-result"
+  stub_exit dalmatian-terraform_dependencies-run_terraform_command 41
 
   run run_command bin/aws/v2/list-profiles
-  assert_success
+  [ "$status" -eq 41 ]
   assert_output ""
 }
